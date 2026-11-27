@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright 2026 Hangzhou Yunshenchu Technology Co., Ltd.
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~ http://www.apache.org/licenses/LICENSE-2.0
+  -->
+<resources>
+    <color name="colorPrimary">#2196F3</color>
+    <color name="colorPrimaryDark">#1976D2</color>
+    <color name="colorAccent">#FF4081</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="green">#4CAF50</color>
+    <color name="red">#F44336</color>
+    <color name="orange">#FF9800</color>
+    <color name="gray">#9E9E9E</color>
+    <color name="dark_bg">#1A1A2E</color>
+    <color name="card_bg">#16213E</color>
+    <color name="panel_bg">#2D2D3A</color>
+    <color name="content_bg">#4A4A5A</color>
+    <color name="top_bar_bg">#F5F5F5</color>
+    <color name="text_primary">#333333</color>
+    <color name="text_secondary">#666666</color>
+    <color name="blue_primary">#3F51B5</color>
+    <color name="yellow_warning">#FFC107</color>
+    <color name="tab_selected_bg">#E8EAF6</color>
+</resources>

@@ -1,0 +1,67 @@
+/*
+ * Copyright 2026 Hangzhou Yunshenchu Technology Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ */
+
+apply plugin: 'java-library'
+apply plugin: 'kotlin'
+
+// ============================================================
+// SDK 版本号（独立维护）
+// 修改后请同步更新下方版本修改记录表
+// ============================================================
+version = '1.0.0'
+
+dependencies {
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
+    implementation 'com.google.code.gson:gson:2.10.1'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+compileKotlin {
+    kotlinOptions.jvmTarget = "17"
+}
+
+compileTestKotlin {
+    kotlinOptions.jvmTarget = "17"
+}
+
+// ============================================================
+// RobotProtocol JAR 发布任务
+//
+// 将编译产物打包为 RobotProtocol-${version}.jar，
+// 方便作为独立 SDK 发布或供 RobotConnectUDP/TCP 直接引用。
+//
+// 使用方式：
+//   ./gradlew :RobotProtocol:buildSdkJar
+// 产物路径：RobotProtocol/build/outputs/sdk/RobotProtocol-${version}.jar
+// ============================================================
+tasks.register('buildSdkJar', Jar) {
+    group = 'SDK Build'
+    description = "将 RobotProtocol 编译产物打包为 RobotProtocol-${project.version}.jar"
+
+    dependsOn 'compileKotlin'
+
+    archiveFileName = "RobotProtocol-${project.version}.jar"
+    destinationDirectory = file("${buildDir}/outputs/sdk")
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    from "${buildDir}/classes/kotlin/main"
+}
+
+
+// ============================================================
+// 版本修改记录表
+// ============================================================
+// | 版本号   | 日期       | 修改内容                                  | 修改人 |
+// |----------|------------|-------------------------------------------|--------|
+// | 1.0.0    | 2026-05-21 | 初始版本，消息数据结构与协议消息工厂        |        |

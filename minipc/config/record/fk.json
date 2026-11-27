@@ -1,0 +1,364 @@
+{
+  "version": 1,
+  "base_frame": "rml_base_link",
+  "flange_frame": "link6",
+  "chain": [
+    {
+      "origin": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0,
+          0.1625
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "index": 0
+    },
+    {
+      "origin": [
+        [
+          3.673205103247453e-06,
+          0.9999999999325377,
+          -1.10196153098167e-05,
+          -0.086
+        ],
+        [
+          2.6984871462320583e-11,
+          1.1019615309791919e-05,
+          0.999999999939284,
+          0.0
+        ],
+        [
+          0.9999999999932537,
+          -3.6732051033217936e-06,
+          1.3492435731251315e-11,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "index": 1
+    },
+    {
+      "origin": [
+        [
+          -3.673205103346574e-06,
+          -0.9999999999932537,
+          0.0,
+          0.38
+        ],
+        [
+          0.9999999999932537,
+          -3.673205103346574e-06,
+          0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "index": 2
+    },
+    {
+      "origin": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.069
+        ],
+        [
+          0.0,
+          -3.673205103346574e-06,
+          -0.9999999999932537,
+          -0.405
+        ],
+        [
+          -0.0,
+          0.9999999999932537,
+          -3.673205103346574e-06,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "index": 3
+    },
+    {
+      "origin": [
+        [
+          -0.9999999999730151,
+          -2.6984871462320583e-11,
+          -7.346410206594026e-06,
+          0.0
+        ],
+        [
+          -7.346410206643587e-06,
+          3.673205103247453e-06,
+          0.9999999999662689,
+          0.0
+        ],
+        [
+          -0.0,
+          0.9999999999932537,
+          -3.673205103346574e-06,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "index": 4
+    },
+    {
+      "origin": [
+        [
+          -0.9999999999730151,
+          -2.6984871462320583e-11,
+          -7.346410206594026e-06,
+          0.0
+        ],
+        [
+          -7.346410206643587e-06,
+          3.673205103247453e-06,
+          0.9999999999662689,
+          0.1323
+        ],
+        [
+          -0.0,
+          0.9999999999932537,
+          -3.673205103346574e-06,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "index": 5
+    }
+  ],
+  "offsets": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "flange_tcp": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "reference_fk": [
+    {
+      "q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tcp": [
+        [
+          0.9999999997234054,
+          -1.8365971545701377e-05,
+          1.4692860888537606e-05,
+          -0.01699465696547836
+        ],
+        [
+          1.836602551447787e-05,
+          0.999999999824599,
+          -3.6730027165875977e-06,
+          7.603999579909658e-07
+        ],
+        [
+          -1.4692793427697086e-05,
+          3.6732725650296237e-06,
+          0.9999999998853143,
+          1.0797994930806332
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "q": [
+        0.16,
+        -0.27,
+        0.33,
+        0.12,
+        -0.21,
+        0.13
+      ],
+      "tcp": [
+        [
+          0.9067337049320584,
+          -0.3970551319783788,
+          -0.1420605874611783,
+          -0.11178496783196726
+        ],
+        [
+          0.39430945427196706,
+          0.9177123039337122,
+          -0.048209765405165375,
+          -0.021384602870345246
+        ],
+        [
+          0.14951268378276922,
+          -0.012302413515641299,
+          0.9886832698138286,
+          1.0596689851832224
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "source_hashes": {
+    "profile/manifest.json": "d7e69f96f5a12063f0c68538e0a118cdd6ce29fff24492bb572f293f153e0591",
+    "profile/meshes/base_link.STL": "6df1b234db4fefdbbf95f6cbae6a42ffc349c7573a48dbe4e07d0c92f454a173",
+    "profile/meshes/link1.STL": "48e2b4bc9b895b0e648c346c708ca02ce19aaf8cc9c1fabf1144433401199d00",
+    "profile/meshes/link2.STL": "eb7bd779a1ca8de8551ee945a932d435a8c3407abc9d98adf22315f0c1389858",
+    "profile/meshes/link3.STL": "43ee786b091f4c010bb363e2ea85a3354b9e7498a2312011aff426f55112b9d6",
+    "profile/meshes/link4.STL": "91880dcaf63b12e7f27f1407fe17beb7e3306e9d0477bf2388e561da7d2d95eb",
+    "profile/meshes/link5.STL": "dedd7ff3cafe10e7041ba8dcba406c07b1142edcccc7ba4a10a0b2ada66ea759",
+    "profile/meshes/link6_6fb.STL": "dbb493de0f6abf26349654afafefa6a7411055049af763e71458ace29d4d9d2f",
+    "profile/planning.launch": "be2a59b9b42e4e797662bc25a38f5536623aad519440f5547c866e4d8c5b4a85",
+    "profile/robot.srdf": "cce288a16272b598a962832dbb1acb27b39666555da37b64ae6990324676d07e",
+    "profile/robot.urdf": "85ff27ba2a0e42ad2ebc67958feeb3a3b054cc789c45230d4c9f16ff467a2807",
+    "profile/upstream/official.srdf": "d9ae68f84f0c2388377ea4d13c98ef061374e6b84da2a94f3b2d9ac784dd6917",
+    "profile/upstream/rml_63.urdf.xacro": "226a968ed0ebbba22560b3c081d54cf18b887e57f776ff35fdefddd49ee0953e",
+    "profile/upstream/sources.json": "9095dc3dcf0382119940f111fb9b914a6a8056d87aae8243322dcae6faf654b0"
+  },
+  "product": "RML63III-6FB",
+  "fk_kind": "nominal_model_derived",
+  "tcp_reference": "flange",
+  "gripper": {
+    "available": true,
+    "model": "EG2-4C2",
+    "manufacturer": "INSPIRE ROBOTS",
+    "interface": "realman_native_rs485",
+    "collision_geometry": "unknown",
+    "mount_transform": null,
+    "action_precheck": "arm_only",
+    "model_evidence": "User supplied physical nameplate, 2026-11-25: EG2-4C2, 24V, 485"
+  },
+  "wrist_camera": null,
+  "provenance": {
+    "upstream_commit": "5f6c295d4f181c8428302e211e9cb53a4c3983bf",
+    "source": "https://github.com/RealManRobot/ros2_rm_robot",
+    "xacro_arguments": {
+      "base_type": "base_link_III",
+      "link6_type": "Link6_6fb"
+    },
+    "changes": [
+      "base_link renamed rml_base_link; group rm_group renamed arm",
+      "local mesh paths; arm bounds intersected with read controller software limits",
+      "application joint speed capped at existing 1 rad/s; no controller changes",
+      "zero calibration offsets; control point is flange, not gripper grasp point",
+      "unknown replacement tool and dog mount NOT in collision model"
+    ]
+  }
+}

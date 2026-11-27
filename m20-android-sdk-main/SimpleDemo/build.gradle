@@ -1,0 +1,83 @@
+/*
+ * Copyright 2026 Hangzhou Yunshenchu Technology Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ */
+
+apply plugin: 'com.android.application'
+apply plugin: 'org.jetbrains.kotlin.android'
+
+android {
+    namespace 'com.simpledemo'
+    compileSdkVersion 35
+
+    defaultConfig {
+        applicationId "com.simpledemo"
+        minSdkVersion 24
+        targetSdkVersion 29
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
+    buildFeatures {
+        viewBinding = true
+    }
+}
+
+dependencies {
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
+
+    // ============================================================
+    // SDK 依赖说明（二选一，根据使用场景选择对应方式）
+    //
+    // 【方式一：源码模块依赖（默认，开发调试推荐）】
+    //   直接依赖模块源码，便于调试 SDK 内部代码。
+    //   切换方式：取消下方"方式一"的注释（第57行），并注释掉"方式二"的 fileTree 行（第69行）。
+    // ============================================================
+    implementation project(path: ':RobotSDK')        // 包含 RobotSdkManager + 状态管理
+
+    // ============================================================
+    // 【方式二：预编译 SDK 产物依赖（对外发布/GitHub Demo 推荐）】
+    //   依赖预先编译好的 aar 文件，无需开放 SDK 源码。
+    //
+    //   各模块产物构建命令：
+    //     ./gradlew :RobotSDK:buildSdkAar
+    //     ./gradlew :ControllerSDK:buildSdkAar
+    //
+    //   将产物 aar 放到 SimpleDemo/libs/ 目录下，注释掉"方式一"（第57行），并取消"方式二"的 fileTree 行注释（第69行）。
+    // ============================================================
+    // implementation fileTree(dir: 'libs', include: ['*.jar', '*.aar'])
+
+    // ---- Android 基础库（两种方式均需要）----
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.1'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.8.7'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.8.7'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7'
+    implementation 'androidx.activity:activity-ktx:1.9.0'
+    implementation 'androidx.fragment:fragment-ktx:1.8.5'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1'
+    // Gson：SDK 的协议序列化依赖（AAR/JAR 不含 Gson，需显式声明）
+    implementation 'com.google.code.gson:gson:2.10.1'
+}

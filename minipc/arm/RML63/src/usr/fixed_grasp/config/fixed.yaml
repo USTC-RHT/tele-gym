@@ -1,0 +1,35 @@
+scene_mode: existing
+fast_ik_enabled: true
+planning_attempts: 3
+joint_plan_timeout_sec: 8.0
+trajectory_start_delay_sec: 0.05
+trajectory_settle_timeout_sec: 0.6
+trajectory_settle_poll_sec: 0.02
+motion_result_poll_sec: 0.05
+gripper_poll_interval_sec: 0.05
+velocity_scaling: 0.9
+acceleration_scaling: 0.9
+gripper_force: 1000
+gripper_min_hold_force: 50
+open_width_m: 0.05
+waypoints_file: ''
+basket:
+  verified: false
+  source: ''
+  boxes: []
+support_service: ''
+support_source: ''
+release_mode: taught_place
+taught_place_verification:
+  verified: true
+  source: "\u73B0\u573A\u5B9E\u6D4B\uFF1A\u6309\u65B0\u6293\u53D6\u89D2\u5EA6\u5939\
+    \u6301\u7684\u7269\u4F53\u5728 Place \u80FD\u7A33\u5B9A\u627F\u6258\u5E76\u677E\
+    \u722A"
+  waypoints_sha256: 0f2d52e009bac8765e54e7226c75cc7b910a91962880939e7ab23cb489d85830
+  confirmed_unix: 1795771263.2167273
+environment_geometry:
+  mode: measured_boxes
+  frame_id: rml_base_link
+  verified: false
+  source: ''
+  boxes: []

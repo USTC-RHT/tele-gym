@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright 2026 Hangzhou Yunshenchu Technology Co., Ltd.
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~ http://www.apache.org/licenses/LICENSE-2.0
+  -->
+<resources>
+    <string name="app_name">SimpleDemo</string>
+    <string name="robot_connect">Robot Connection</string>
+    <string name="controller_connect">Controller Connection</string>
+    <string name="motion_state_format">Motion: %1$s</string>
+    <string name="motion_state_default">Motion: --</string>
+    <string name="gait_state_format">Gait: %1$s</string>
+    <string name="gait_state_default">Gait: --</string>
+    <string name="hard_estop_format">H/E-STOP: %1$s</string>
+    <string name="hard_estop_default">H/E-STOP: --</string>
+    <string name="gait_state">Gait Mode</string>
+    <string name="battery">Battery</string>
+    <string name="joystick">Joystick</string>
+    <string name="physical_key">Key</string>
+    <string name="stand_up">Stand</string>
+    <string name="lie_down">Sit</string>
+    <string name="damping">Soft E-Stop</string>
+    <string name="emergency_stop">E-STOP</string>
+    <string name="release_emergency_stop">Release E-STOP</string>
+    <string name="connected">Connected</string>
+    <string name="disconnected">Disconnected</string>
+    <string name="unknown">Unknown</string>
+    <string name="left_joy">Left Stick</string>
+    <string name="right_joy">Right Stick</string>
+
+    <!-- MainActivity top bar -->
+    <string name="app_title">M20 Console Demo</string>
+    <string name="language_switch">Language</string>
+    <string name="language_toggle">EN/中</string>
+    <string name="setting">Settings</string>
+    <string name="comm_state_offline">Status: Offline</string>
+    <string name="comm_state_online">Online</string>
+    <string name="comm_state_online_full">Status: Online</string>
+    <string name="battery1_default">Battery1: --%</string>
+    <string name="battery2_default">Battery2: --%</string>
+    <string name="battery1_label">Battery1</string>
+    <string name="battery2_label">Battery2</string>
+    <string name="battery_mode_single">Single</string>
+    <string name="battery_mode_dual">Dual</string>
+
+    <!-- Left control panel -->
+    <string name="operation_mode">Operation Mode</string>
+    <string name="mode_general">Manual Mode</string>
+    <string name="mode_assist">Assist Mode</string>
+    <string name="mode_nav">Navigation Mode</string>
+    <string name="motion_control">Motion Control</string>
+    <string name="gait_select">Gait</string>
+    <string name="gait_flat">Normal Gait</string>
+    <string name="gait_stair">Stair Gait</string>
+    <string name="auto_charge">Auto Charge</string>
+    <string name="charge_action_start">Start Charge</string>
+    <string name="charge_action_cancel">Cancel Charge</string>
+    <string name="charge_action_exit">Exit Charge</string>
+    <string name="charge_action_stop_exit">Stop Exit</string>
+    <string name="charge_action_reset">Reset Charge</string>
+    <string name="charge_state_idle">Idle</string>
+    <string name="charge_state_going">Going to Dock</string>
+    <string name="charge_state_charging">Charging</string>
+    <string name="charge_state_leaving">Leaving Dock</string>
+    <string name="charge_state_error">Error</string>
+    <string name="charge_state_docked">Docked (Not Charging)</string>
+    <string name="camera_mode">Camera Mode</string>
+    <string name="camera_visible">Visible</string>
+    <string name="camera_thermal">Thermal</string>
+    <string name="camera_dual">Dual Fusion</string>
+    <string name="video_area">Video Area</string>
+
+    <!-- SettingActivity -->
+    <string name="back">Back</string>
+    <string name="setting_title">Settings</string>
+    <string name="menu_status">Status Monitor</string>
+    <string name="menu_sensor">Sensor Control</string>
+
+    <!-- Toast messages -->
+    <string name="state_not_allow_emergency">Cannot toggle E-STOP in current state</string>
+    <string name="state_not_allow_control">Control not available in current state</string>
+    <string name="state_not_allow_lie_down">Cannot sit down in current state</string>
+    <string name="state_not_allow_change_gait_single_battery">Single battery mode, cannot change gait</string>
+    <string name="camera_visible_mode">Visible Light Mode</string>
+    <string name="camera_thermal_mode">Thermal Imaging Mode</string>
+    <string name="camera_dual_mode">Dual Fusion Mode</string>
+
+    <!-- ControlActivity -->
+    <string name="control_page_title">Control</string>
+    <string name="left_joystick_label">Left Stick (Fwd/Bwd, Left/Right)</string>
+    <string name="right_joystick_label">Right Stick (Up/Down, Yaw)</string>
+    <string name="robot_status">Robot Status</string>
+    <string name="enter_damping_mode">Enter Soft E-Stop</string>
+    <string name="exit_damping_mode">Exit Soft E-Stop</string>
+
+    <!-- StatusMonitorFragment Tab -->
+    <string name="tab_battery">Battery</string>
+    <string name="tab_joint_temp">Joint Temp</string>
+    <string name="tab_cpu">CPU</string>
+    <string name="tab_motion">Motion</string>
+
+    <!-- BatteryFragment -->
+    <string name="battery1_rear">Battery1 (Rear)</string>
+    <string name="battery2_front">Battery2 (Front)</string>
+    <string name="battery_level">Level:</string>
+    <string name="battery_voltage">Voltage:</string>
+    <string name="battery_temperature">Temp:</string>
+    <string name="battery_charging">Charging</string>
+    <string name="battery_not_charging">Not Charging</string>
+
+    <!-- CpuFragment -->
+    <string name="cpu_aos">AOS (Motion)</string>
+    <string name="cpu_nos">NOS (Navigation)</string>
+    <string name="cpu_gos">GOS (General)</string>
+    <string name="cpu_temp">Temp:</string>
+    <string name="cpu_int_usage">INT (Little):</string>
+    <string name="cpu_app_usage">APP (Big):</string>
+
+    <!-- MotionFragment -->
+    <string name="motion_speed">Speed</string>
+    <string name="motion_posture">Posture</string>
+    <string name="linear_x">Linear X:</string>
+    <string name="linear_y">Linear Y:</string>
+    <string name="yaw_speed">Yaw Speed:</string>
+    <string name="pitch">Pitch:</string>
+    <string name="yaw">Yaw:</string>
+    <string name="roll">Roll:</string>
+    <string name="body_height">Body Height:</string>
+
+    <!-- TemperatureFragment -->
+    <string name="motor_temp">Motor Temp</string>
+    <string name="driver_temp">Driver Temp</string>
+    <string name="motor_prefix">Motor</string>
+    <string name="driver_prefix">Driver</string>
+
+    <!-- SensorFragment -->
+    <string name="fill_light">Fill Light</string>
+    <string name="front_fill_light">Front Light</string>
+    <string name="back_fill_light">Rear Light</string>
+    <string name="camera">Camera</string>
+    <string name="front_camera">Front Camera</string>
+    <string name="back_camera">Rear Camera</string>
+    <string name="lidar">LiDAR</string>
+    <string name="front_lidar">Front LiDAR</string>
+    <string name="back_lidar">Rear LiDAR</string>
+
+    <string name="close">Close</string>
+    <string name="error_state_normal">No Error</string>
+    <string name="error_state_warnings">%1$d Warning(s)</string>
+    <string name="error_state_errors">%1$d Error(s)</string>
+    <string name="error_list_title">Robot Errors (%1$d)</string>
+    <string name="error_list_empty">No errors</string>
+    <string name="error_list_close">Close</string>
+    <string name="error_level_critical">Critical</string>
+    <string name="error_level_urgent">Urgent</string>
+    <string name="error_level_warning">Warning</string>
+    <string name="error_level_recovery">Recovery</string>
+
+    <string-array name="joint_list">
+        <item>FL Abductor</item>
+        <item>FL Hip</item>
+        <item>FL Knee</item>
+        <item>FL Wheel</item>
+        <item>FR Abductor</item>
+        <item>FR Hip</item>
+        <item>FR Knee</item>
+        <item>FR Wheel</item>
+        <item>HL Abductor</item>
+        <item>HL Hip</item>
+        <item>HL Knee</item>
+        <item>HL Wheel</item>
+        <item>HR Abductor</item>
+        <item>HR Hip</item>
+        <item>HR Knee</item>
+        <item>HR Wheel</item>
+    </string-array>
+</resources>

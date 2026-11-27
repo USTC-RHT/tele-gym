@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "name": "dog-rear-arm-operator-20261127",
+  "dog_signs": [1, -1, -1],
+  "arm_signs": [-1, -1, -1, -1, 1, -1]
+}

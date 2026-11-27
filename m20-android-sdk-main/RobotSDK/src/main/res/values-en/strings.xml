@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright 2026 Hangzhou Yunshenchu Technology Co., Ltd.
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~ http://www.apache.org/licenses/LICENSE-2.0
+  -->
+<resources>
+    <string-array name="joint_list">
+        <item>FL Abductor</item>
+        <item>FL Hip</item>
+        <item>FL Knee</item>
+        <item>FL Wheel</item>
+        <item>FR Abductor</item>
+        <item>FR Hip</item>
+        <item>FR Knee</item>
+        <item>FR Wheel</item>
+        <item>HL Abductor</item>
+        <item>HL Hip</item>
+        <item>HL Knee</item>
+        <item>HL Wheel</item>
+        <item>HR Abductor</item>
+        <item>HR Hip</item>
+        <item>HR Knee</item>
+        <item>HR Wheel</item>
+    </string-array>
+
+    <string-array name="battery_list">
+        <item>Right Battery</item>
+        <item>Left Battery</item>
+    </string-array>
+
+    <string name="error_unknown_joint">Unknown Joint %1$d</string>
+    <string name="error_unknown_battery">Unknown Battery %1$d</string>
+
+    <string name="error_code_title_joint_base">Joint Error</string>
+    <string name="error_code_content_single_joint_base">Please restart the robot. If the issue persists, contact after-sales service.</string>
+    <string name="error_code_content_multiple_joint_base">Please restart the robot. If the issue persists, contact after-sales service.</string>
+    <string name="error_code_title_8001">Motor Temperature High</string>
+    <string name="error_code_content_single_8001">%s joint motor temperature is high!</string>
+    <string name="error_code_content_multiole_8001">Multiple joint motor temperatures are high!</string>
+    <string name="error_code_title_8002">Motor Overheating</string>
+    <string name="error_code_content_single_8002">%s joint motor overheating, please wait for cooldown.</string>
+    <string name="error_code_content_multiole_8002">Multiple joint motors overheating, please wait for cooldown.</string>
+    <string name="error_code_title_8003">Motor Overheating</string>
+    <string name="error_code_content_single_8003">%s joint motor overheating, please wait for cooldown.</string>
+    <string name="error_code_content_multiole_8003">Multiple joint motors overheating, please wait for cooldown.</string>
+    <string name="error_code_title_8007">Driver Overheating</string>
+    <string name="error_code_content_single_8007">%s joint driver overheating, please wait for cooldown.</string>
+    <string name="error_code_content_multiole_8007">Multiple joint drivers overheating, please wait for cooldown.</string>
+    <string name="error_code_title_8008">Driver Undervoltage</string>
+    <string name="error_code_title_8009">Driver Overvoltage</string>
+    <string name="error_code_title_8012">Driver Communication Error</string>
+    <string name="error_code_title_8016">Encoder Offline</string>
+    <string name="error_code_title_8017">IMU Data Timeout</string>
+    <string name="error_code_content_single_8017">IMU data timeout</string>
+    <string name="error_code_content_multiole_8017">IMU data timeout</string>
+    <string name="error_code_title_8020">Driver Overcurrent</string>
+    <string name="error_code_title_8021">Thermal Sensor Disconnected</string>
+    <string name="error_code_title_8022">Joint Angle Exceeded</string>
+    <string name="error_code_content_single_8022">Please contact after-sales service for assistance.</string>
+    <string name="error_code_content_multiple_8022">Please contact after-sales service for assistance.</string>
+    <string name="error_code_title_8024">Joint Data Error</string>
+    <string name="error_code_title_8025">Joint Data Error</string>
+    <string name="error_code_title_8027">Posture Error</string>
+    <string name="error_code_content_single_8027">Prone posture error, unable to stand up. Please manually adjust the robot posture and try again.</string>
+    <string name="error_code_content_multiple_8027">Prone posture error, unable to stand up. Please manually adjust the robot posture and try again.</string>
+    <string name="error_code_title_8029">Motion Posture Error</string>
+    <string name="error_code_content_single_8029">Robot has fallen over. Please manually restore to normal prone posture.</string>
+    <string name="error_code_content_multiple_8029">Robot has fallen over. Please manually restore to normal prone posture.</string>
+    <string name="error_code_title_8030">Driver Temperature High</string>
+    <string name="error_code_content_single_8030">%s joint driver temperature is high!</string>
+    <string name="error_code_content_multiple_8030">Multiple joint driver temperatures are high!</string>
+    <string name="error_code_title_8032">Suspension Error</string>
+    <string name="error_code_content_single_8032">Robot is suspended, please operate with caution.</string>
+    <string name="error_code_content_multiple_8032">Robot is suspended, please operate with caution.</string>
+    <string name="error_code_title_8102">Low Battery!</string>
+    <string name="error_code_content_single_8102">Battery level is too low, please charge or replace the battery!</string>
+    <string name="error_code_content_multiple_8102">Battery level is too low, please charge or replace the battery!</string>
+    <string name="error_code_title_8103">Battery Critically Low</string>
+    <string name="error_code_content_single_8103">Robot battery level is critically low and will soon be depleted. Unable to continue working.</string>
+    <string name="error_code_content_multiple_8103">Robot battery level is critically low and will soon be depleted. Unable to continue working.</string>
+    <string name="error_code_title_8106">Battery Voltage Low</string>
+    <string name="error_code_content_single_8106">%s voltage is too low, unable to continue working.</string>
+    <string name="error_code_content_multiple_8106">Both batteries voltage too low, unable to continue working.</string>
+    <string name="error_code_title_8107">Battery Overheating</string>
+    <string name="error_code_content_single_8107">%s temperature is too high, work stopped. Please replace the battery or wait for cooldown.</string>
+    <string name="error_code_content_multiple_8107">Both batteries overheating, work stopped. Please replace batteries or wait for cooldown.</string>
+    <string name="error_code_title_8108">Battery Error</string>
+    <string name="error_code_content_single_8108">%s error. If the issue persists, contact after-sales service.</string>
+    <string name="error_code_content_multiple_8108">Both batteries error. If the issue persists, contact after-sales service.</string>
+    <string name="error_code_title_8112">Battery Too Cold</string>
+    <string name="error_code_content_single_8112">%s temperature is too low, work stopped. Do not use in cold environments.</string>
+    <string name="error_code_content_multiple_8112">Both batteries too cold, work stopped. Do not use in cold environments.</string>
+    <string name="error_code_title_8115">Battery Overheating</string>
+    <string name="error_code_content_single_8115">%s temperature is too high, charging stopped. Please wait for cooldown.</string>
+    <string name="error_code_content_multiple_8115">Both batteries overheating, charging stopped. Please wait for cooldown.</string>
+    <string name="error_code_title_8116">Battery Too Cold for Charging</string>
+    <string name="error_code_content_single_8116">%s temperature is too low, charging stopped.</string>
+    <string name="error_code_content_multiple_8116">Both batteries too cold, charging stopped.</string>
+    <string name="error_code_title_8125">Battery Temperature High</string>
+    <string name="error_code_content_single_8125">%s temperature is high!</string>
+    <string name="error_code_content_multiple_8125">Both batteries temperature are high!</string>
+    <string name="error_code_title_8126">Battery Temperature Low</string>
+    <string name="error_code_content_single_8126">%s temperature is low!</string>
+    <string name="error_code_content_multiple_8126">Both batteries temperature are low!</string>
+    <string name="error_code_title_8127">Battery Temperature High</string>
+    <string name="error_code_content_single_8127">%s temperature is high!</string>
+    <string name="error_code_content_multiple_8127">Both batteries temperature are high!</string>
+    <string name="error_code_title_8128">Battery Temperature Low</string>
+    <string name="error_code_content_single_8128">%s temperature is low!</string>
+    <string name="error_code_content_multiple_8128">Both batteries temperature are low!</string>
+    <string name="error_code_title_8129">Battery Voltage Low</string>
+    <string name="error_code_content_single_8129">%s voltage is low!</string>
+    <string name="error_code_content_multiple_8129">Both batteries voltage are low!</string>
+    <string name="error_code_title_battery_base">Battery Error</string>
+    <string name="error_code_content_single_battery_base">%s error. If the issue persists, contact after-sales service.</string>
+    <string name="error_code_content_multiple_battery_base">Both batteries error. If the issue persists, contact after-sales service.</string>
+
+    <string name="error_code_title_8201">CPU Usage High</string>
+    <string name="error_code_content_single_8201">CPU usage is high!</string>
+    <string name="error_code_content_multiple_8201">CPU usage is high!</string>
+    <string name="error_code_title_8202">CPU Temperature High</string>
+    <string name="error_code_content_single_8202">CPU temperature is high!</string>
+    <string name="error_code_content_multiple_8202">CPU temperature is high!</string>
+    <string name="error_code_title_8211">CPU Error</string>
+    <string name="error_code_content_single_8211">CPU usage is too high, please wait for recovery.</string>
+    <string name="error_code_content_multiple_8211">CPU usage is too high, please wait for recovery.</string>
+    <string name="error_code_title_8212">CPU Error</string>
+    <string name="error_code_content_single_8212">CPU temperature is too high, please wait for cooldown.</string>
+    <string name="error_code_content_multiple_8212">CPU temperature is too high, please wait for cooldown.</string>
+    <string name="error_code_title_auto_charge_base">Auto Charge Error</string>
+    <string name="error_code_content_8501">Charging station positioning failed. Please check if reflectors are obstructed.</string>
+    <string name="error_code_content_8502">Please restart the robot. If the issue persists, contact after-sales service.</string>
+    <string name="error_code_content_8503">Charging station positioning failed. Please check if reflectors are obstructed.</string>
+    <string name="error_code_content_8506">Charging failed. Please check if the charging station is powered on.</string>
+    <string name="error_code_content_8509">Docking timeout. Please try again. If repeated failures, contact after-sales service.</string>
+    <string name="error_code_content_8510">Undocking timeout. Please manually drive the robot out of the charging station.</string>
+
+    <!-- Joint Domain: missing titles -->
+    <string name="error_code_title_8004">Motor Temperature Recovered</string>
+    <string name="error_code_title_8005">Sustained High Joint Speed</string>
+    <string name="error_code_title_8006">Joint Driver Protection</string>
+    <string name="error_code_title_8010">Joint Driver Disabled</string>
+    <string name="error_code_title_8011">Joint Driver Communication Lost</string>
+    <string name="error_code_title_8013">Joint Driver Communication Unstable</string>
+    <string name="error_code_title_8014">Encoder Calibration Error</string>
+    <string name="error_code_title_8015">Encoder Multi-turn Lost</string>
+    <string name="error_code_title_8018">Hard E-STOP at Startup</string>
+    <string name="error_code_title_8019">Hard E-STOP in Motion</string>
+    <string name="error_code_title_8023">Joint Speed Exceeded</string>
+    <string name="error_code_title_8026">Hip Joint Position Exceeded</string>
+    <string name="error_code_title_8028">Driver State Error</string>
+    <string name="error_code_title_8031">IMU Data is NaN</string>
+
+    <!-- Battery Domain: missing titles -->
+    <string name="error_code_title_8101">Battery Level Sudden Drop to 0</string>
+    <string name="error_code_title_8104">Battery Level Recovered</string>
+    <string name="error_code_title_8105">Battery Output Current 0A</string>
+    <string name="error_code_title_8109">Battery Remaining Capacity</string>
+    <string name="error_code_title_8110">5V Control Error</string>
+    <string name="error_code_title_8111">Standing Prohibited While Charging</string>
+    <string name="error_code_title_8113">BMS Data Verification Failed</string>
+    <string name="error_code_title_8114">BMS Data Acquisition Timeout</string>
+
+    <!-- Motherboard Domain: missing titles -->
+    <string name="error_code_title_8203">CPU Frequency Too Low</string>
+    <string name="error_code_title_8204">Memory Usage High</string>
+    <string name="error_code_title_8205">Memory Temperature High</string>
+    <string name="error_code_title_8206">Disk Usage High</string>
+    <string name="error_code_title_8207">Disk Temperature High</string>
+    <string name="error_code_title_8208">Upload Bandwidth High</string>
+    <string name="error_code_title_8209">Download Bandwidth High</string>
+    <string name="error_code_title_8210">System Time Jump</string>
+
+    <!-- Manual Control Domain -->
+    <string name="error_code_title_8301">Software E-STOP Received</string>
+    <string name="error_code_title_8302">Gait Switch Failed</string>
+    <string name="error_code_title_8303">Fallen Over</string>
+    <string name="error_code_title_8304">Motion Execution Failed</string>
+    <string name="error_code_title_8305">Prolonged Stepping in Place</string>
+    <string name="error_code_title_8306">Prolonged Standing</string>
+    <string name="error_code_title_8307">Terrain Data Timeout</string>
+    <string name="error_code_title_8308">Terrain Data Invalid</string>
+    <string name="error_code_title_8309">Controller Heartbeat Timeout</string>
+    <string name="error_code_title_8310">E-STOP Button in Motion</string>
+
+    <!-- Peripheral Domain -->
+    <string name="error_code_title_8401">LiDAR Data Timeout</string>
+    <string name="error_code_title_8402">LiDAR Data Source Lost</string>
+    <string name="error_code_title_8403">RTK Positioning Inaccurate</string>
+    <string name="error_code_title_8404">Camera Error</string>
+    <string name="error_code_title_8405">Stream Error</string>
+    <string name="error_code_title_8406">Power Save Switch Error</string>
+    <string name="error_code_title_8407">E-STOP Button Error</string>
+
+    <!-- Auto Charge Domain: missing titles -->
+    <string name="error_code_title_8504">Charging Position Data Jump</string>
+    <string name="error_code_title_8505">Charging Station Power Lost</string>
+    <string name="error_code_title_8507">Obstacle During Docking</string>
+    <string name="error_code_title_8508">Obstacle During Undocking</string>
+
+    <!-- Autonomous Domain -->
+    <string name="error_code_title_A301">Motion Fallen/Soft E-STOP</string>
+    <string name="error_code_title_A302">Battery Level Too Low</string>
+    <string name="error_code_title_A303">Motor Temperature Too High</string>
+    <string name="error_code_title_A304">Charger in Use</string>
+    <string name="error_code_title_A311">Navigation Process Not Started</string>
+    <string name="error_code_title_A312">Navigation Module Error</string>
+    <string name="error_code_title_A313">Environment Localization Failed</string>
+    <string name="error_code_title_A314">Terrain Module Error</string>
+    <string name="error_code_title_A321">Prone-to-Stand Failed</string>
+    <string name="error_code_title_A322">Stepping-to-Stop Failed</string>
+    <string name="error_code_title_A323">Stand-to-Force-Control Failed</string>
+    <string name="error_code_title_A324">Force-Control-to-Stepping Failed</string>
+    <string name="error_code_title_A327">Gait Switch Failed</string>
+    <string name="error_code_title_A328">Navigation Mode Switch Failed</string>
+    <string name="error_code_title_A332">Terrain Parameter Setting Failed</string>
+    <string name="error_code_title_A33A">Host Connection Lost</string>
+    <string name="error_code_title_A341">Navigation Task Dispatch Failed</string>
+    <string name="error_code_title_A342">Auto Charge Exit Dispatch Failed</string>
+    <string name="error_code_title_A343">Auto Charge Exit Failed</string>
+    <string name="error_code_title_A344">Auto Charge Entry Dispatch Failed</string>
+    <string name="error_code_title_A345">Auto Charge Execution Failed</string>
+    <string name="error_code_title_A346">Relocalization After Undocking Failed</string>
+    <string name="error_code_title_A347">Laser Odometry Start Failed</string>
+    <string name="error_code_title_A348">Laser Odometry Stop Failed</string>
+    <string name="error_code_title_A349">Map Switch Failed</string>
+    <string name="error_code_title_A34B">Persistent Obstacle Stop Error</string>
+    <string name="error_code_title_A34C">Navigation Planning Failed</string>
+    <string name="error_code_title_A34D">Navigation Speed Not Refreshed</string>
+    <string name="error_code_title_A399">Relocalization Failed</string>
+    <string name="error_code_title_A3FF">Process Restart Stopped Task</string>
+    <string name="error_code_title_2302">Navigation Task Cancelled</string>
+    <string name="error_code_title_8603">Stepping in Place Timeout</string>
+    <string name="error_code_title_8604">Route Planning Failed</string>
+    <string name="error_code_title_8605">Target Point Timeout</string>
+    <string name="error_code_title_8607">Initial Localization Failed</string>
+    <string name="error_code_title_8608">Relocalization Failed</string>
+    <string name="error_code_title_8609">Insufficient Point Cloud Data</string>
+    <string name="error_code_title_8610">Low Point Cloud Update Rate</string>
+    <string name="error_code_title_8611">Point Cloud Data Not Updating</string>
+    <string name="error_code_title_8612">Foot Odometry Not Updating</string>
+    <string name="error_code_title_8613">Low Foot Odometry Rate</string>
+    <string name="error_code_title_8614">Map Load Failed</string>
+    <string name="error_code_title_8615">Map Auto-Update Failed</string>
+
+    <!-- System Monitor Domain -->
+    <string name="error_code_title_8701">Controller Time Difference Too Large</string>
+    <string name="error_code_title_8702">Motion Program Not Responding</string>
+    <string name="error_code_title_8703">LiDAR Driver Not Responding</string>
+    <string name="error_code_title_8704">IMU Driver Not Responding</string>
+    <string name="error_code_title_8705">Localization Program Not Responding</string>
+    <string name="error_code_title_8706">Navigation Program Not Responding</string>
+    <string name="error_code_title_8707">Auto Charge Program Not Responding</string>
+    <string name="error_code_title_8708">RobotServer Not Responding</string>
+    <string name="error_code_title_8709">vMap Module Not Responding</string>
+    <string name="error_code_title_8710">hMap Module Not Responding</string>
+    <string name="error_code_title_8711">Motion Controller Not Responding</string>
+    <string name="error_code_title_8712">Perception Controller Not Responding</string>
+    <string name="error_code_title_8713">Vision Controller Not Responding</string>
+    <string name="error_code_title_8714">Gateway Not Responding</string>
+    <string name="error_code_title_8715">Charging Station Not Responding</string>
+
+    <!-- Data Collection Domain -->
+    <string name="error_code_title_F801">Image Stream Error</string>
+    <string name="error_code_title_F802">Laser Odometry Error</string>
+    <string name="error_code_title_F803">Storage Capacity Low</string>
+    <string name="error_code_title_F804">Communication Module Error</string>
+
+    <!-- ========== Missing error content descriptions ========== -->
+
+    <!-- Joint Domain: missing content -->
+    <string name="error_code_content_8004">Motor temperature has returned to normal.</string>
+    <string name="error_code_content_8005">Joint speed is continuously high, please check the robot motion state.</string>
+    <string name="error_code_content_8006">Joint driver protection triggered, please restart the robot.</string>
+    <string name="error_code_content_8010">Joint driver is disabled, please restart the robot.</string>
+    <string name="error_code_content_8011">Joint driver communication lost, please check driver connection.</string>
+    <string name="error_code_content_8013">Joint driver communication unstable, please check driver connection.</string>
+    <string name="error_code_content_8014">Encoder calibration error, please restart the robot.</string>
+    <string name="error_code_content_8015">Encoder multi-turn data lost, please restart the robot.</string>
+    <string name="error_code_content_8018">Hard E-STOP detected at startup. Please release the E-STOP button and restart.</string>
+    <string name="error_code_content_8019">Hard E-STOP detected during motion. Please release the E-STOP button.</string>
+    <string name="error_code_content_8023">Joint speed exceeded limit, please reduce motion speed.</string>
+    <string name="error_code_content_8026">Hip joint position exceeded limit, please adjust robot posture.</string>
+    <string name="error_code_content_8028">Driver state error, please restart the robot.</string>
+    <string name="error_code_content_8031">IMU data is NaN, please restart the robot.</string>
+
+    <!-- Battery Domain: missing content -->
+    <string name="error_code_content_8101">Battery level suddenly dropped to 0, please check battery connection.</string>
+    <string name="error_code_content_8104">Battery level has returned to normal.</string>
+    <string name="error_code_content_8105">Battery output current is 0A, please check battery status.</string>
+    <string name="error_code_content_8109">Battery remaining capacity is low, please charge in time.</string>
+    <string name="error_code_content_8110">5V control error, please check battery control circuit.</string>
+    <string name="error_code_content_8111">Standing is prohibited while manually charging. Please disconnect the charger first.</string>
+    <string name="error_code_content_8113">BMS data verification continuously failed, please check battery connection.</string>
+    <string name="error_code_content_8114">BMS data acquisition timeout, please check battery connection.</string>
+
+    <!-- Motherboard Domain: missing content -->
+    <string name="error_code_content_8203">CPU frequency is too low, may affect system performance.</string>
+    <string name="error_code_content_8204">Memory usage is too high, please wait for recovery.</string>
+    <string name="error_code_content_8205">Memory temperature is too high, please wait for cooldown.</string>
+    <string name="error_code_content_8206">Disk usage is too high, please free up storage space.</string>
+    <string name="error_code_content_8207">Disk temperature is too high, please wait for cooldown.</string>
+    <string name="error_code_content_8208">Upload bandwidth is too high, may affect data transmission.</string>
+    <string name="error_code_content_8209">Download bandwidth is too high, may affect data transmission.</string>
+    <string name="error_code_content_8210">System time jump detected, please check time synchronization.</string>
+
+    <!-- Manual Control Domain: content -->
+    <string name="error_code_content_8301">Software E-STOP command received, robot has stopped.</string>
+    <string name="error_code_content_8302">Gait switch failed, please retry.</string>
+    <string name="error_code_content_8303">Robot has fallen over, please manually restore normal posture.</string>
+    <string name="error_code_content_8304">Motion execution failed, please retry.</string>
+    <string name="error_code_content_8305">Robot has been stepping in place for too long, please send a motion command.</string>
+    <string name="error_code_content_8306">Robot has been standing idle for too long.</string>
+    <string name="error_code_content_8307">Terrain map data timeout, please check LiDAR status.</string>
+    <string name="error_code_content_8308">Terrain map data continuously abnormal, please check LiDAR status.</string>
+    <string name="error_code_content_8309">Controller heartbeat timeout, please check controller connection.</string>
+    <string name="error_code_content_8310">Soft E-STOP button signal detected during motion.</string>
+
+    <!-- Peripheral Domain: content -->
+    <string name="error_code_content_8401">LiDAR data acquisition timeout, please check LiDAR connection.</string>
+    <string name="error_code_content_8402">LiDAR data source lost, please check LiDAR connection.</string>
+    <string name="error_code_content_8403">RTK positioning accuracy insufficient, please check RTK signal.</string>
+    <string name="error_code_content_8404">Camera error, please check camera connection.</string>
+    <string name="error_code_content_8405">Video streaming error, please check network connection.</string>
+    <string name="error_code_content_8406">Power save switch error, please check switch status.</string>
+    <string name="error_code_content_8407">E-STOP button error, please check button status.</string>
+
+    <!-- Auto Charge Domain: missing content -->
+    <string name="error_code_content_8504">Charging position data jump detected, please check reflectors.</string>
+    <string name="error_code_content_8505">Charging station power lost, please check station power supply.</string>
+    <string name="error_code_content_8507">Obstacle encountered during docking, please clear obstacles and retry.</string>
+    <string name="error_code_content_8508">Obstacle encountered during undocking, please manually drive the robot out.</string>
+
+    <!-- Autonomous Domain: content -->
+    <string name="error_code_content_A301">Motion state fallen or soft E-STOP, please restore robot state.</string>
+    <string name="error_code_content_A302">Battery level too low, please charge as soon as possible.</string>
+    <string name="error_code_content_A303">Motor temperature too high, please wait for cooldown.</string>
+    <string name="error_code_content_A304">Charger is in use, unable to execute motion commands.</string>
+    <string name="error_code_content_A311">Navigation process not started, please retry.</string>
+    <string name="error_code_content_A312">Navigation module state error, please restart navigation program.</string>
+    <string name="error_code_content_A313">Environment localization failed, please check surroundings.</string>
+    <string name="error_code_content_A314">Terrain map module error, please restart related programs.</string>
+    <string name="error_code_content_A321">Prone-to-stand failed, please manually restore and retry.</string>
+    <string name="error_code_content_A322">Stepping-to-stop failed, please retry.</string>
+    <string name="error_code_content_A323">Stand-to-force-control failed, please retry.</string>
+    <string name="error_code_content_A324">Force-control-to-stepping failed, please retry.</string>
+    <string name="error_code_content_A327">Gait switch failed, please retry.</string>
+    <string name="error_code_content_A328">Navigation mode switch failed, please retry.</string>
+    <string name="error_code_content_A332">Terrain parameter setting failed, please retry.</string>
+    <string name="error_code_content_A33A">Host connection lost, please check network connection.</string>
+    <string name="error_code_content_A341">Navigation task in progress, unable to issue new task.</string>
+    <string name="error_code_content_A342">Auto charge exit dispatch failed, please handle manually.</string>
+    <string name="error_code_content_A343">Auto charge exit failed, please manually drive the robot out.</string>
+    <string name="error_code_content_A344">Auto charge entry dispatch failed, please retry.</string>
+    <string name="error_code_content_A345">Auto charge execution failed, please retry.</string>
+    <string name="error_code_content_A346">Relocalization after undocking failed, please manually restore localization.</string>
+    <string name="error_code_content_A347">Laser odometry start failed, please retry.</string>
+    <string name="error_code_content_A348">Laser odometry stop failed, please retry.</string>
+    <string name="error_code_content_A349">Map switch failed, please retry.</string>
+    <string name="error_code_content_A34B">Persistent obstacle stop error, please check for obstacles ahead.</string>
+    <string name="error_code_content_A34C">Navigation planning failed, please check if target is reachable.</string>
+    <string name="error_code_content_A34D">Navigation speed not refreshed, please check navigation program.</string>
+    <string name="error_code_content_A399">Relocalization failed, please manually restore localization.</string>
+    <string name="error_code_content_A3FF">Process manually restarted, current task has been stopped.</string>
+    <string name="error_code_content_2302">Navigation task has been cancelled.</string>
+    <string name="error_code_content_8603">Stepping in place timeout, please send a motion command.</string>
+    <string name="error_code_content_8604">Route planning failed, please check if target is reachable.</string>
+    <string name="error_code_content_8605">Target point timeout, please retry.</string>
+    <string name="error_code_content_8607">Initial localization failed, please check surroundings.</string>
+    <string name="error_code_content_8608">Relocalization failed, please check surroundings.</string>
+    <string name="error_code_content_8609">Insufficient point cloud data, please check LiDAR status.</string>
+    <string name="error_code_content_8610">Low point cloud update rate, please check LiDAR status.</string>
+    <string name="error_code_content_8611">Point cloud data not updating, please check LiDAR connection.</string>
+    <string name="error_code_content_8612">Foot odometry data not updating, please check sensor.</string>
+    <string name="error_code_content_8613">Low foot odometry update rate, please check sensor.</string>
+    <string name="error_code_content_8614">Map load failed, please check map file.</string>
+    <string name="error_code_content_8615">Map auto-update failed, please retry.</string>
+
+    <!-- System Monitor Domain: content -->
+    <string name="error_code_content_8701">Controller time difference too large, please check time synchronization.</string>
+    <string name="error_code_content_8702">Motion program not responding, please restart the robot.</string>
+    <string name="error_code_content_8703">LiDAR driver not responding, please restart related programs.</string>
+    <string name="error_code_content_8704">IMU driver not responding, please restart related programs.</string>
+    <string name="error_code_content_8705">Localization program not responding, please restart related programs.</string>
+    <string name="error_code_content_8706">Navigation program not responding, please restart related programs.</string>
+    <string name="error_code_content_8707">Auto charge program not responding, please restart related programs.</string>
+    <string name="error_code_content_8708">RobotServer not responding, please restart related programs.</string>
+    <string name="error_code_content_8709">vMap module not responding, please restart related programs.</string>
+    <string name="error_code_content_8710">hMap module not responding, please restart related programs.</string>
+    <string name="error_code_content_8711">Motion controller not responding, please restart the robot.</string>
+    <string name="error_code_content_8712">Perception controller not responding, please restart the robot.</string>
+    <string name="error_code_content_8713">Vision controller not responding, please restart the robot.</string>
+    <string name="error_code_content_8714">Gateway not responding, please check network connection.</string>
+    <string name="error_code_content_8715">Charging station not responding, please check station connection.</string>
+
+    <!-- Data Collection Domain: content -->
+    <string name="error_code_content_F801">Image stream error, please check camera connection.</string>
+    <string name="error_code_content_F802">Laser odometry error, please check LiDAR status.</string>
+    <string name="error_code_content_F803">Storage capacity too low, please free up storage space.</string>
+    <string name="error_code_content_F804">Communication module error, please check module status.</string>
+
+</resources>

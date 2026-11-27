@@ -1,0 +1,186 @@
+/*
+ * Copyright 2026 Hangzhou Yunshenchu Technology Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ */
+
+apply plugin: 'com.android.library'
+apply plugin: 'org.jetbrains.kotlin.android'
+
+// ============================================================
+// SDK 版本号（独立维护）
+// 修改后请同步更新下方版本修改记录表
+// ============================================================
+def sdkVersion = '1.0.0'
+
+android {
+    namespace 'com.robotstate'
+    compileSdkVersion 35
+
+    defaultConfig {
+        minSdkVersion 24
+        targetSdkVersion 29
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+}
+
+dependencies {
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
+
+    // ============================================================
+    // 通信模块依赖（UDP 与 TCP 二选一）
+    //   根据项目使用的通信方式，保留对应模块并注释另一个：
+    //
+    //   UDP 方式（JSON 协议）：
+    //     api project(path: ':RobotConnectUDP')
+    //
+    //   TCP 方式（XML 协议）：
+    //     api project(path: ':RobotConnectTCP')
+    //
+    //   同时需要在 SimpleRobotSdk.kt 中切换 UdpConnection / TcpConnection，
+    //   以及切换 JsonProtocolConverter / XmlProtocolConverter。
+    //   ProtocolConverter / JsonProtocolConverter / XmlProtocolConverter 均来自
+    //   com.robotprotocolsdk.protocol 包，无需修改 import 路径。
+    // ============================================================
+     api project(path: ':RobotConnectUDP')   // UDP 通信（二选一，当前选用 UDP）
+    // api project(path: ':RobotConnectTCP') // TCP 通信（二选一，切换时取消注释并注释上方）
+     api project(path: ':RobotProtocol')     // 协议层（含统一 ProtocolConverter 接口）
+
+    // Android 运行时依赖
+    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.8.7'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.8.7'
+    implementation 'com.google.code.gson:gson:2.10.1'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1'
+}
+
+// ============================================================
+// RobotSDK Fat AAR 发布任务
+//
+// 构建包含传递依赖的 Fat AAR，将 RobotProtocol 和
+// RobotConnect{UDP|TCP} 的 class 文件合并进 AAR 的 classes.jar，
+// 集成方无需再单独引入依赖 JAR。
+//
+// 使用方式：
+//   ./gradlew :RobotSDK:buildSdkAar
+// 产物路径：
+//   UDP 方案 → RobotSDK/build/outputs/sdk/M20_RobotSDK-UDP-${version}.aar
+//   TCP 方案 → RobotSDK/build/outputs/sdk/M20_RobotSDK-TCP-${version}.aar
+//
+// 自适应检测：自动识别当前依赖的通信模块（UDP 或 TCP），
+//   仅合并当前激活的连接模块，无需手动配置。
+// ============================================================
+
+// 自动检测当前激活的通信模块（UDP 或 TCP）
+def activeConnectionModule = null
+
+afterEvaluate {
+    def apiConfig = configurations.findByName('api')
+    if (apiConfig != null) {
+        apiConfig.dependencies.each { dep ->
+            if (dep.hasProperty('dependencyProject')) {
+                def depPath = dep.dependencyProject.path
+                if (depPath == ':RobotConnectUDP' || depPath == ':RobotConnectTCP') {
+                    activeConnectionModule = depPath.substring(1)
+                }
+            }
+        }
+    }
+    if (activeConnectionModule != null) {
+        logger.lifecycle("[buildSdkAar] 检测到通信模块: ${activeConnectionModule}")
+        tasks.named('buildSdkAar').configure {
+            dependsOn ":${activeConnectionModule}:buildSdkJar"
+        }
+    } else {
+        logger.warn('[buildSdkAar] 未检测到 UDP/TCP 通信模块依赖')
+    }
+}
+
+tasks.register('buildSdkAar') {
+    group = 'SDK Build'
+    description = "构建 Fat AAR（内嵌传递依赖）: M20_RobotSDK-{UDP|TCP}-${sdkVersion}.aar"
+
+    dependsOn 'assembleRelease'
+    dependsOn ':RobotProtocol:buildSdkJar'
+
+    doLast {
+        def outputDir = file("${buildDir}/outputs/sdk")
+        outputDir.mkdirs()
+
+        def originalAar = file("${buildDir}/outputs/aar/RobotSDK-release.aar")
+        def connectionSuffix = activeConnectionModule?.replaceAll('RobotConnect', '') ?: ''
+        def fatAar = file("${outputDir}/M20_RobotSDK-${connectionSuffix ? connectionSuffix + '-' : ''}${sdkVersion}.aar")
+
+        // 临时工作目录
+        def workDir = file("${buildDir}/tmp/fatAar")
+        workDir.deleteDir()
+        workDir.mkdirs()
+
+        // 1. 解压原始 AAR
+        copy {
+            from zipTree(originalAar)
+            into "${workDir}/aar"
+        }
+
+        // 2. 收集依赖 JAR
+        def dependencyJars = []
+        // RobotProtocol
+        fileTree("${rootDir}/RobotProtocol/build/outputs/sdk").matching {
+            include 'RobotProtocol-*.jar'
+        }.each { if (it.exists()) dependencyJars << it }
+        // 通信模块（自动检测 UDP/TCP）
+        if (activeConnectionModule != null) {
+            fileTree("${rootDir}/${activeConnectionModule}/build/outputs/sdk").matching {
+                include "${activeConnectionModule}-*.jar"
+            }.each { if (it.exists()) dependencyJars << it }
+        }
+
+        // 3. 将依赖 JAR 的 class 文件合并进 classes.jar（排除 META-INF 避免冲突）
+        def classesJarFile = file("${workDir}/aar/classes.jar")
+        dependencyJars.each { jarFile ->
+            logger.lifecycle("[buildSdkAar] 合并依赖: ${jarFile.name}")
+            ant.zip(update: true, destfile: classesJarFile.absolutePath) {
+                zipfileset(src: jarFile.absolutePath, excludes: 'META-INF/**')
+            }
+        }
+
+        // 4. 重新打包 AAR
+        ant.zip(destfile: fatAar.absolutePath, basedir: "${workDir}/aar")
+
+        // 5. 清理临时目录
+        workDir.deleteDir()
+
+        def includedDeps = ['RobotProtocol']
+        if (activeConnectionModule != null) includedDeps << activeConnectionModule
+        logger.lifecycle("[buildSdkAar] Fat AAR 已生成: ${fatAar.absolutePath}")
+        logger.lifecycle("[buildSdkAar] 已内嵌依赖: ${includedDeps.join(', ')}")
+    }
+}
+
+// ============================================================
+// 版本修改记录表
+// ============================================================
+// | 版本号   | 日期       | 修改内容                                   | 修改人 |
+// |----------|------------|--------------------------------------------|--------|
+// | 1.0.0    | 2026-05-21 | 初始版本，包含 RobotSdkManager + 状态管理   |        |
+// | 1.0.0    | 2026-05-24 | lifecycle-runtime 修正为 lifecycle-runtime-ktx |        |

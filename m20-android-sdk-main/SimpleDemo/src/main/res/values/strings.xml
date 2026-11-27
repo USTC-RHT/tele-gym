@@ -1,0 +1,172 @@
+<resources>
+    <string name="app_name">SimpleDemo</string>
+    <string name="robot_connect">机器人连接</string>
+    <string name="controller_connect">手柄连接</string>
+    <string name="motion_state_format">运动状态: %1$s</string>
+    <string name="motion_state_default">运动状态: --</string>
+    <string name="gait_state_format">步态: %1$s</string>
+    <string name="gait_state_default">步态: --</string>
+    <string name="hard_estop_format">硬急停: %1$s</string>
+    <string name="hard_estop_default">硬急停: --</string>
+    <string name="gait_state">步态模式</string>
+    <string name="battery">电池</string>
+    <string name="joystick">摇杆</string>
+    <string name="physical_key">按键</string>
+    <string name="stand_up">起立</string>
+    <string name="lie_down">趴下</string>
+    <string name="damping">软急停</string>
+    <string name="emergency_stop">急停</string>
+    <string name="release_emergency_stop">解除急停</string>
+    <string name="connected">已连接</string>
+    <string name="disconnected">未连接</string>
+    <string name="unknown">未知</string>
+    <string name="left_joy">左摇杆</string>
+    <string name="right_joy">右摇杆</string>
+
+    <!-- MainActivity 顶部栏 -->
+    <string name="app_title">M20 控制台 Demo</string>
+    <string name="language_switch">语言切换</string>
+    <string name="language_toggle">EN/中</string>
+    <string name="setting">设置</string>
+    <string name="comm_state_offline">通讯状态：离线</string>
+    <string name="comm_state_online">在线</string>
+    <string name="comm_state_online_full">通讯状态：在线</string>
+    <string name="battery1_default">电池1: --%</string>
+    <string name="battery2_default">电池2: --%</string>
+    <string name="battery1_label">电池1</string>
+    <string name="battery2_label">电池2</string>
+    <string name="battery_mode_single">单电池</string>
+    <string name="battery_mode_dual">双电池</string>
+
+    <!-- 左侧控制面板 -->
+    <string name="operation_mode">操作模式</string>
+    <string name="mode_general">常规模式</string>
+    <string name="mode_assist">辅助模式</string>
+    <string name="mode_nav">导航模式</string>
+    <string name="motion_control">运动控制</string>
+    <string name="gait_select">步态选择</string>
+    <string name="gait_flat">基础步态</string>
+    <string name="gait_stair">楼梯步态</string>
+    <string name="auto_charge">自主充电</string>
+    <string name="charge_action_start">开始充电</string>
+    <string name="charge_action_cancel">取消充电</string>
+    <string name="charge_action_exit">退出充电</string>
+    <string name="charge_action_stop_exit">停止退桩</string>
+    <string name="charge_action_reset">充电重置</string>
+    <string name="charge_state_idle">空闲</string>
+    <string name="charge_state_going">前往电桩</string>
+    <string name="charge_state_charging">充电中</string>
+    <string name="charge_state_leaving">退出电桩</string>
+    <string name="charge_state_error">异常</string>
+    <string name="charge_state_docked">在桩未充</string>
+    <string name="camera_mode">云台模式</string>
+    <string name="camera_visible">可见光</string>
+    <string name="camera_thermal">热成像</string>
+    <string name="camera_dual">双视融合</string>
+    <string name="video_area">视频区域</string>
+
+    <!-- SettingActivity -->
+    <string name="back">返回</string>
+    <string name="setting_title">设置</string>
+    <string name="menu_status">状态监控</string>
+    <string name="menu_sensor">传感器控制</string>
+
+    <!-- 提示文字 -->
+    <string name="state_not_allow_emergency">当前状态不可切换急停</string>
+    <string name="state_not_allow_control">当前状态不可控制</string>
+    <string name="state_not_allow_lie_down">当前状态不可趴下</string>
+    <string name="state_not_allow_change_gait_single_battery">当前是单电池模式，不能切换步态</string>
+    <string name="camera_visible_mode">可见光模式</string>
+    <string name="camera_thermal_mode">热成像模式</string>
+    <string name="camera_dual_mode">双视融合模式</string>
+
+    <!-- ControlActivity 控制页面 -->
+    <string name="control_page_title">控制</string>
+    <string name="left_joystick_label">左摇杆（前后/左右）</string>
+    <string name="right_joystick_label">右摇杆（上下/旋转）</string>
+    <string name="robot_status">机器人状态</string>
+    <string name="enter_damping_mode">进入软急停</string>
+    <string name="exit_damping_mode">退出软急停</string>
+
+    <!-- StatusMonitorFragment Tab -->
+    <string name="tab_battery">电池</string>
+    <string name="tab_joint_temp">关节温度</string>
+    <string name="tab_cpu">CPU</string>
+    <string name="tab_motion">运动</string>
+
+    <!-- BatteryFragment -->
+    <string name="battery1_rear">电池1（后）</string>
+    <string name="battery2_front">电池2（前）</string>
+    <string name="battery_level">电量：</string>
+    <string name="battery_voltage">电压：</string>
+    <string name="battery_temperature">温度：</string>
+    <string name="battery_charging">充电中</string>
+    <string name="battery_not_charging">未充电</string>
+
+    <!-- CpuFragment -->
+    <string name="cpu_aos">AOS（运动主机）</string>
+    <string name="cpu_nos">NOS（导航主机）</string>
+    <string name="cpu_gos">GOS（通用主机）</string>
+    <string name="cpu_temp">温度：</string>
+    <string name="cpu_int_usage">交互（小核）：</string>
+    <string name="cpu_app_usage">应用（大核）：</string>
+
+    <!-- MotionFragment -->
+    <string name="motion_speed">速度</string>
+    <string name="motion_posture">姿态</string>
+    <string name="linear_x">线速度X：</string>
+    <string name="linear_y">线速度Y：</string>
+    <string name="yaw_speed">偏航角速度：</string>
+    <string name="pitch">俯仰角：</string>
+    <string name="yaw">偏航角：</string>
+    <string name="roll">横滚角：</string>
+    <string name="body_height">机身高度：</string>
+
+    <!-- TemperatureFragment -->
+    <string name="motor_temp">电机温度</string>
+    <string name="driver_temp">驱动器温度</string>
+    <string name="motor_prefix">电机</string>
+    <string name="driver_prefix">驱动</string>
+
+    <!-- SensorFragment -->
+    <string name="fill_light">补光灯</string>
+    <string name="front_fill_light">前补光灯</string>
+    <string name="back_fill_light">后补光灯</string>
+    <string name="camera">摄像头</string>
+    <string name="front_camera">前摄像头</string>
+    <string name="back_camera">后摄像头</string>
+    <string name="lidar">雷达</string>
+    <string name="front_lidar">前雷达</string>
+    <string name="back_lidar">后雷达</string>
+
+    <string name="close">关闭</string>
+    <string name="error_state_normal">无异常</string>
+    <string name="error_state_warnings">%1$d项预警</string>
+    <string name="error_state_errors">%1$d项异常</string>
+    <string name="error_list_title">机器人异常 (%1$d项)</string>
+    <string name="error_list_empty">暂无异常</string>
+    <string name="error_list_close">关闭</string>
+    <string name="error_level_critical">关键</string>
+    <string name="error_level_urgent">紧急</string>
+    <string name="error_level_warning">预警</string>
+    <string name="error_level_recovery">恢复</string>
+
+    <string-array name="joint_list">
+        <item>左前侧摆</item>
+        <item>左前髋</item>
+        <item>左前膝</item>
+        <item>左前轮</item>
+        <item>右前侧摆</item>
+        <item>右前髋</item>
+        <item>右前膝</item>
+        <item>右前轮</item>
+        <item>左后侧摆</item>
+        <item>左后髋</item>
+        <item>左后膝</item>
+        <item>左后轮</item>
+        <item>右后侧摆</item>
+        <item>右后髋</item>
+        <item>右后膝</item>
+        <item>右后轮</item>
+    </string-array>
+</resources>

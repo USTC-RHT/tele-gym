@@ -1,0 +1,24 @@
+{
+  "scope": "source_and_restore_templates",
+  "redacted_text_files": [],
+  "excluded": [
+    "credentials and pairing tokens",
+    "datasets and audit logs",
+    "private system archive",
+    "virtualenvs and binaries",
+    "build caches and old deployment archives"
+  ],
+  "source_backup_date": "2026-11-27",
+  "repository": "USTC-RHT/tele-gym",
+  "repository_private_at_upload": true,
+  "original_workspaces_required": false,
+  "system_dependencies": [
+    "Ubuntu 20.04",
+    "Python 3.8",
+    "ROS Noetic and MoveIt"
+  ],
+  "vendor_binaries_retained": [
+    "m20-android-sdk-main/ControllerSDK/libs/rcsdk-v1.9.2.aar",
+    "Gradle wrapper jars"
+  ]
+}

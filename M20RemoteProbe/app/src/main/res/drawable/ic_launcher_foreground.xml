@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Identifying geometry stays inside the adaptive-icon safe circle. -->
+    <path android:fillColor="#00D9C0" android:pathData="M38,35L44,29H64L70,35H64L61,32H47L44,35Z" />
+    <path android:fillColor="#EAF5FF" android:pathData="M34,39H65L73,45V53L65,58H35L29,51V44Z" />
+    <path android:fillColor="#00D9C0" android:pathData="M65,39H74L80,45V53H70V46Z" />
+    <path android:fillColor="#101E35" android:pathData="M72,44H76V48H72Z M37,45H57V48H37Z M37,50H49V52H37Z" />
+    <path android:fillColor="#7AACC7" android:pathData="M40,55L47,63L44,70H39L41,64L35,58Z M60,55L67,63L65,70H60L61,64L55,58Z" />
+    <path android:fillColor="#EAF5FF" android:pathData="M34,54L40,60L35,69H29L34,61L30,57Z M64,54L73,60L78,69H72L68,63L60,58Z" />
+    <path android:fillColor="#00D9C0" android:pathData="M26,71a6,6 0,1 0,12 0a6,6 0,1 0,-12 0 M68,71a6,6 0,1 0,12 0a6,6 0,1 0,-12 0" />
+    <path android:fillColor="#101E35" android:pathData="M30,71a2,2 0,1 0,4 0a2,2 0,1 0,-4 0 M72,71a2,2 0,1 0,4 0a2,2 0,1 0,-4 0" />
+</vector>

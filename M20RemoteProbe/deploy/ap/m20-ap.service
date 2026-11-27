@@ -1,0 +1,18 @@
+[Unit]
+Description=M20 internal Wi-Fi access point (MCC connection preserved)
+Wants=NetworkManager.service
+After=NetworkManager.service
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=notify
+NotifyAccess=all
+ExecStart=/usr/local/sbin/m20-internal-ap.sh
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=90
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target

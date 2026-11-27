@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "product": "RML63III-6FB",
+  "base_frame": "rml_base_link",
+  "flange_frame": "link6",
+  "flange_tcp": [
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "joint_offsets_deg": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "gripper": {
+    "available": true,
+    "model": "EG2-4C2",
+    "manufacturer": "INSPIRE ROBOTS",
+    "interface": "realman_native_rs485",
+    "collision_geometry": "unknown",
+    "mount_transform": null,
+    "action_precheck": "arm_only",
+    "model_evidence": "User supplied physical nameplate, 2026-11-25: EG2-4C2, 24V, 485"
+  },
+  "wrist_camera": null,
+  "controller_joint_limits_mdeg": {
+    "lower": [
+      -178000,
+      -178000,
+      -178000,
+      -178000,
+      -178000,
+      -360000
+    ],
+    "upper": [
+      178000,
+      178000,
+      145000,
+      178000,
+      178000,
+      360000
+    ]
+  },
+  "provenance": {
+    "upstream_commit": "5f6c295d4f181c8428302e211e9cb53a4c3983bf",
+    "source": "https://github.com/RealManRobot/ros2_rm_robot",
+    "xacro_arguments": {
+      "base_type": "base_link_III",
+      "link6_type": "Link6_6fb"
+    },
+    "changes": [
+      "base_link renamed rml_base_link; group rm_group renamed arm",
+      "local mesh paths; arm bounds intersected with read controller software limits",
+      "application joint speed capped at existing 1 rad/s; no controller changes",
+      "zero calibration offsets; control point is flange, not gripper grasp point",
+      "unknown replacement tool and dog mount NOT in collision model"
+    ]
+  },
+  "files": {
+    "meshes/base_link.STL": "6df1b234db4fefdbbf95f6cbae6a42ffc349c7573a48dbe4e07d0c92f454a173",
+    "meshes/link1.STL": "48e2b4bc9b895b0e648c346c708ca02ce19aaf8cc9c1fabf1144433401199d00",
+    "meshes/link2.STL": "eb7bd779a1ca8de8551ee945a932d435a8c3407abc9d98adf22315f0c1389858",
+    "meshes/link3.STL": "43ee786b091f4c010bb363e2ea85a3354b9e7498a2312011aff426f55112b9d6",
+    "meshes/link4.STL": "91880dcaf63b12e7f27f1407fe17beb7e3306e9d0477bf2388e561da7d2d95eb",
+    "meshes/link5.STL": "dedd7ff3cafe10e7041ba8dcba406c07b1142edcccc7ba4a10a0b2ada66ea759",
+    "meshes/link6_6fb.STL": "dbb493de0f6abf26349654afafefa6a7411055049af763e71458ace29d4d9d2f",
+    "planning.launch": "be2a59b9b42e4e797662bc25a38f5536623aad519440f5547c866e4d8c5b4a85",
+    "robot.srdf": "cce288a16272b598a962832dbb1acb27b39666555da37b64ae6990324676d07e",
+    "robot.urdf": "85ff27ba2a0e42ad2ebc67958feeb3a3b054cc789c45230d4c9f16ff467a2807",
+    "upstream/official.srdf": "d9ae68f84f0c2388377ea4d13c98ef061374e6b84da2a94f3b2d9ac784dd6917",
+    "upstream/rml_63.urdf.xacro": "226a968ed0ebbba22560b3c081d54cf18b887e57f776ff35fdefddd49ee0953e",
+    "upstream/sources.json": "9095dc3dcf0382119940f111fb9b914a6a8056d87aae8243322dcae6faf654b0"
+  }
+}

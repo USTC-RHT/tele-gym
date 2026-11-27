@@ -1,0 +1,12 @@
+[Unit]
+Description=Wait for M20-AP readiness before robot service startup
+
+[Service]
+Type=oneshot
+ExecStart=/home/lw/M20_TELEOP_SYSTEM/bin/m20-hotspot-wait.sh
+RemainAfterExit=yes
+TimeoutStartSec=0
+TimeoutStopSec=5
+
+[Install]
+WantedBy=default.target

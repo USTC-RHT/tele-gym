@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright 2026 Hangzhou Yunshenchu Technology Co., Ltd.
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~ http://www.apache.org/licenses/LICENSE-2.0
+  -->
+<resources>
+    <string-array name="joint_list">
+        <item>左前侧摆</item>
+        <item>左前髋</item>
+        <item>左前膝</item>
+        <item>左前轮</item>
+        <item>右前侧摆</item>
+        <item>右前髋</item>
+        <item>右前膝</item>
+        <item>右前轮</item>
+        <item>左后侧摆</item>
+        <item>左后髋</item>
+        <item>左后膝</item>
+        <item>左后轮</item>
+        <item>右后侧摆</item>
+        <item>右后髋</item>
+        <item>右后膝</item>
+        <item>右后轮</item>
+    </string-array>
+
+    <string-array name="battery_list">
+        <item>右侧电池</item>
+        <item>左侧电池</item>
+    </string-array>
+
+    <string name="error_unknown_joint">未知关节%1$d</string>
+    <string name="error_unknown_battery">未知电池%1$d</string>
+
+    <string name="error_code_title_joint_base">关节异常</string>
+    <string name="error_code_content_single_joint_base">请重启机器人，若仍未恢复正常，请联系售后服务。</string>
+    <string name="error_code_content_multiple_joint_base">请重启机器人，若仍未恢复正常，请联系售后服务。</string>
+    <string name="error_code_title_8001">电机温度偏高</string>
+    <string name="error_code_content_single_8001">%s关节电机温度偏高！</string>
+    <string name="error_code_content_multiole_8001">多个关节电机温度偏高！</string>
+    <string name="error_code_title_8002">电机过热</string>
+    <string name="error_code_content_single_8002">%s关节电机过热，请等待降温。</string>
+    <string name="error_code_content_multiole_8002">多个关节电机过热，请等待降温。</string>
+    <string name="error_code_title_8003">电机过热</string>
+    <string name="error_code_content_single_8003">%s关节电机过热，请等待降温。</string>
+    <string name="error_code_content_multiole_8003">多个关节电机过热，请等待降温。</string>
+    <string name="error_code_title_8007">驱动器过热</string>
+    <string name="error_code_content_single_8007">%s关节驱动器过热，请等待降温。</string>
+    <string name="error_code_content_multiole_8007">多个关节驱动器过热，请等待降温。</string>
+    <string name="error_code_title_8008">驱动器欠压</string>
+    <string name="error_code_title_8009">驱动器过压</string>
+    <string name="error_code_title_8012">驱动器通讯异常</string>
+    <string name="error_code_title_8016">编码器离线</string>
+    <string name="error_code_title_8017">IMU数据超时</string>
+    <string name="error_code_content_single_8017">IMU数据超时</string>
+    <string name="error_code_content_multiole_8017">IMU数据超时</string>
+    <string name="error_code_title_8020">驱动器过流</string>
+    <string name="error_code_title_8021">温感线断连</string>
+    <string name="error_code_title_8022">关节角超限</string>
+    <string name="error_code_content_single_8022">请联系售后服务获得帮助。</string>
+    <string name="error_code_content_multiple_8022">请联系售后服务获得帮助。</string>
+    <string name="error_code_title_8024">关节数据异常</string>
+    <string name="error_code_title_8025">关节数据异常</string>
+    <string name="error_code_title_8027">姿态异常</string>
+    <string name="error_code_content_single_8027">趴地姿态异常，无法起立，请手动调整机器人姿态后再次尝试。</string>
+    <string name="error_code_content_multiple_8027">趴地姿态异常，无法起立，请手动调整机器人姿态后再次尝试。</string>
+    <string name="error_code_title_8029">运动姿态异常</string>
+    <string name="error_code_content_single_8029">机器人摔倒，请手动恢复正常趴下姿态。</string>
+    <string name="error_code_content_multiple_8029">机器人摔倒，请手动恢复正常趴下姿态。</string>
+    <string name="error_code_title_8030">驱动器温度偏高</string>
+    <string name="error_code_content_single_8030">%s关节驱动器温度偏高！</string>
+    <string name="error_code_content_multiple_8030">多个关节驱动器温度偏高！</string>
+    <string name="error_code_title_8032">悬空异常</string>
+    <string name="error_code_content_single_8032">机器人悬空，请谨慎操作。</string>
+    <string name="error_code_content_multiple_8032">机器人悬空，请谨慎操作。</string>
+    <string name="error_code_title_8102">电池电量低！</string>
+    <string name="error_code_content_single_8102">电量过低，请尽快充电或更换电池！</string>
+    <string name="error_code_content_multiple_8102">电量过低，请尽快充电或更换电池！</string>
+    <string name="error_code_title_8103">电池电量过低</string>
+    <string name="error_code_content_single_8103">机器人电池电量过低，即将耗尽，无法继续工作。</string>
+    <string name="error_code_content_multiple_8103">机器人电池电量过低，即将耗尽，无法继续工作。</string>
+    <string name="error_code_title_8106">电池电压低</string>
+    <string name="error_code_content_single_8106">%s电压过低，无法继续工作。</string>
+    <string name="error_code_content_multiple_8106">双电池电压过低，无法继续工作。</string>
+    <string name="error_code_title_8107">电池温度过高</string>
+    <string name="error_code_content_single_8107">%s温度过高，已停止工作，请更换电池或等待降温。</string>
+    <string name="error_code_content_multiple_8107">双电池温度过高，已停止工作，请更换电池或等待降温。</string>
+    <string name="error_code_title_8108">电池异常</string>
+    <string name="error_code_content_single_8108">%s异常，若持续无法恢复正常，请联系售后服务人员。</string>
+    <string name="error_code_content_multiple_8108">双电池异常，若持续无法恢复正常，请联系售后服务人员。</string>
+    <string name="error_code_title_8112">电池温度过低</string>
+    <string name="error_code_content_single_8112">%s温度过低，已停止工作，请勿在寒冷环境下使用。</string>
+    <string name="error_code_content_multiple_8112">双电池温度过低，已停止工作，请勿在寒冷环境下使用。</string>
+    <string name="error_code_title_8115">电池温度过高</string>
+    <string name="error_code_content_single_8115">%s温度过高，已停止充电，请等待降温。</string>
+    <string name="error_code_content_multiple_8115">双电池温度过高，已停止充电，请等待降温。</string>
+    <string name="error_code_title_8116">电池充电温度过低</string>
+    <string name="error_code_content_single_8116">%s温度过低，已停止充电。</string>
+    <string name="error_code_content_multiple_8116">双电池温度过低，已停止充电。</string>
+    <string name="error_code_title_8125">电池温度偏高</string>
+    <string name="error_code_content_single_8125">%s温度偏高！</string>
+    <string name="error_code_content_multiple_8125">双电池温度偏高！</string>
+    <string name="error_code_title_8126">电池温度偏低</string>
+    <string name="error_code_content_single_8126">%s温度偏低！</string>
+    <string name="error_code_content_multiple_8126">双电池温度偏低！</string>
+    <string name="error_code_title_8127">电池温度偏高</string>
+    <string name="error_code_content_single_8127">%s温度偏高！</string>
+    <string name="error_code_content_multiple_8127">双电池温度偏高！</string>
+    <string name="error_code_title_8128">电池温度偏低</string>
+    <string name="error_code_content_single_8128">%s温度偏低！</string>
+    <string name="error_code_content_multiple_8128">双电池温度偏低！</string>
+    <string name="error_code_title_8129">电池电压偏低</string>
+    <string name="error_code_content_single_8129">%s电压偏低！</string>
+    <string name="error_code_content_multiple_8129">双电池电压偏低！</string>
+    <string name="error_code_title_battery_base">电池异常</string>
+    <string name="error_code_content_single_battery_base">%s异常，若持续无法恢复正常，请联系售后服务人员。</string>
+    <string name="error_code_content_multiple_battery_base">双电池异常，若持续无法恢复正常，请联系售后服务人员。</string>
+
+    <string name="error_code_title_8201">CPU占用率偏高</string>
+    <string name="error_code_content_single_8201">CPU占用率偏高！</string>
+    <string name="error_code_content_multiple_8201">CPU占用率偏高！</string>
+    <string name="error_code_title_8202">CPU温度偏高</string>
+    <string name="error_code_content_single_8202">CPU温度偏高！</string>
+    <string name="error_code_content_multiple_8202">CPU温度偏高！</string>
+    <string name="error_code_title_8211">CPU异常</string>
+    <string name="error_code_content_single_8211">CPU占用率过高，请等待恢复。</string>
+    <string name="error_code_content_multiple_8211">CPU占用率过高，请等待恢复。</string>
+    <string name="error_code_title_8212">CPU异常</string>
+    <string name="error_code_content_single_8212">CPU温度过高，请等待降温。</string>
+    <string name="error_code_content_multiple_8212">CPU温度过高，请等待降温。</string>
+    <string name="error_code_title_auto_charge_base">自主充电异常</string>
+    <string name="error_code_content_8501">充电桩定位失败，请检查反光柱是否被遮挡。</string>
+    <string name="error_code_content_8502">请重启机器人，若仍未恢复正常，请联系售后服务。</string>
+    <string name="error_code_content_8503">充电桩定位失败，请检查反光柱是否被遮挡。</string>
+    <string name="error_code_content_8506">充电失败，请检查充电桩是否开启。</string>
+    <string name="error_code_content_8509">进桩超时，请再次尝试，若多次失败，请联系售后。</string>
+    <string name="error_code_content_8510">退桩超时，请手动操控机器人退出充电桩。</string>
+
+    <!-- 关节监控域：缺失的标题补充 -->
+    <string name="error_code_title_8004">电机温度恢复</string>
+    <string name="error_code_title_8005">关节速度持续高速</string>
+    <string name="error_code_title_8006">关节驱动器保护</string>
+    <string name="error_code_title_8010">关节驱动器失能</string>
+    <string name="error_code_title_8011">关节驱动器通讯断开</string>
+    <string name="error_code_title_8013">关节驱动器通讯不稳定</string>
+    <string name="error_code_title_8014">编码器校验出错</string>
+    <string name="error_code_title_8015">编码器多圈丢失</string>
+    <string name="error_code_title_8018">开机硬急停</string>
+    <string name="error_code_title_8019">运动中硬急停</string>
+    <string name="error_code_title_8023">关节速度超限</string>
+    <string name="error_code_title_8026">髋关节位置超限</string>
+    <string name="error_code_title_8028">驱动器状态错误</string>
+    <string name="error_code_title_8031">IMU数据为nan</string>
+
+    <!-- 电池监控域：缺失的标题补充 -->
+    <string name="error_code_title_8101">电池电量突变为0</string>
+    <string name="error_code_title_8104">电量恢复</string>
+    <string name="error_code_title_8105">电池输出电流为0A</string>
+    <string name="error_code_title_8109">电池剩余容量</string>
+    <string name="error_code_title_8110">5V控制异常</string>
+    <string name="error_code_title_8111">手充时禁止站立</string>
+    <string name="error_code_title_8113">BMS数据校验不通过</string>
+    <string name="error_code_title_8114">BMS数据获取超时</string>
+
+    <!-- 主板监控域：缺失的标题补充 -->
+    <string name="error_code_title_8203">CPU主频过低</string>
+    <string name="error_code_title_8204">内存占用率过高</string>
+    <string name="error_code_title_8205">内存温度过高</string>
+    <string name="error_code_title_8206">硬盘占用率过高</string>
+    <string name="error_code_title_8207">硬盘温度过高</string>
+    <string name="error_code_title_8208">网络上传负载过高</string>
+    <string name="error_code_title_8209">网络下载负载过高</string>
+    <string name="error_code_title_8210">系统时间跳变</string>
+
+    <!-- 手动操控域 -->
+    <string name="error_code_title_8301">接收到软急停</string>
+    <string name="error_code_title_8302">步态切换失败</string>
+    <string name="error_code_title_8303">摔倒</string>
+    <string name="error_code_title_8304">动作执行失败</string>
+    <string name="error_code_title_8305">长时间原地踏步</string>
+    <string name="error_code_title_8306">长时间站立</string>
+    <string name="error_code_title_8307">地形图数据超时</string>
+    <string name="error_code_title_8308">地形图数据异常</string>
+    <string name="error_code_title_8309">操控终端心跳超时</string>
+    <string name="error_code_title_8310">运动中软急停按钮</string>
+
+    <!-- 外设监控域 -->
+    <string name="error_code_title_8401">雷达数据采集超时</string>
+    <string name="error_code_title_8402">雷达数据源丢失</string>
+    <string name="error_code_title_8403">RTK定位不准确</string>
+    <string name="error_code_title_8404">相机运行异常</string>
+    <string name="error_code_title_8405">推流异常</string>
+    <string name="error_code_title_8406">节能开关异常</string>
+    <string name="error_code_title_8407">软急停按钮异常</string>
+
+    <!-- 自主充电域：缺失的补充 -->
+    <string name="error_code_title_8504">充电定位信息跳变</string>
+    <string name="error_code_title_8505">充电桩断电</string>
+    <string name="error_code_title_8507">进桩遇障碍物</string>
+    <string name="error_code_title_8508">退桩遇障碍物</string>
+
+    <!-- 自主操控域 -->
+    <string name="error_code_title_A301">运动跌倒/软急停</string>
+    <string name="error_code_title_A302">电量过低</string>
+    <string name="error_code_title_A303">电机温度过高</string>
+    <string name="error_code_title_A304">正在使用充电器充电</string>
+    <string name="error_code_title_A311">导航进程未启动</string>
+    <string name="error_code_title_A312">导航模块状态异常</string>
+    <string name="error_code_title_A313">环境定位失败</string>
+    <string name="error_code_title_A314">地形图模块异常</string>
+    <string name="error_code_title_A321">趴下切起立失败</string>
+    <string name="error_code_title_A322">踏步切停住失败</string>
+    <string name="error_code_title_A323">站立切力控失败</string>
+    <string name="error_code_title_A324">力控切踏步失败</string>
+    <string name="error_code_title_A327">步态切换失败</string>
+    <string name="error_code_title_A328">切换导航模式失败</string>
+    <string name="error_code_title_A332">设置地形图参数失败</string>
+    <string name="error_code_title_A33A">上位机连接断开</string>
+    <string name="error_code_title_A341">导航任务下达失败</string>
+    <string name="error_code_title_A342">调度退出自主充电失败</string>
+    <string name="error_code_title_A343">自主充电退出失败</string>
+    <string name="error_code_title_A344">调度进入自主充电失败</string>
+    <string name="error_code_title_A345">自主充电执行失败</string>
+    <string name="error_code_title_A346">退桩后重定位失败</string>
+    <string name="error_code_title_A347">开启激光里程计失败</string>
+    <string name="error_code_title_A348">关闭激光里程计失败</string>
+    <string name="error_code_title_A349">切换地图失败</string>
+    <string name="error_code_title_A34B">持续停障异常</string>
+    <string name="error_code_title_A34C">导航规划失败</string>
+    <string name="error_code_title_A34D">导航速度未刷新</string>
+    <string name="error_code_title_A399">重定位失败</string>
+    <string name="error_code_title_A3FF">进程重启停止任务</string>
+    <string name="error_code_title_2302">导航任务被取消</string>
+    <string name="error_code_title_8603">原地踏步超时</string>
+    <string name="error_code_title_8604">路线规划失败</string>
+    <string name="error_code_title_8605">到目标点超时</string>
+    <string name="error_code_title_8607">初始定位失败</string>
+    <string name="error_code_title_8608">重定位失败</string>
+    <string name="error_code_title_8609">点云数据量不足</string>
+    <string name="error_code_title_8610">点云数据更新频率低</string>
+    <string name="error_code_title_8611">点云数据不更新</string>
+    <string name="error_code_title_8612">足部里程计数据不更新</string>
+    <string name="error_code_title_8613">足部里程计频率低</string>
+    <string name="error_code_title_8614">地图加载失败</string>
+    <string name="error_code_title_8615">地图自更新失败</string>
+
+    <!-- 综合监控域 -->
+    <string name="error_code_title_8701">主控间时间差过大</string>
+    <string name="error_code_title_8702">运动程序不响应</string>
+    <string name="error_code_title_8703">雷达驱动不响应</string>
+    <string name="error_code_title_8704">IMU驱动不响应</string>
+    <string name="error_code_title_8705">定位程序不响应</string>
+    <string name="error_code_title_8706">导航程序不响应</string>
+    <string name="error_code_title_8707">自主充电程序不响应</string>
+    <string name="error_code_title_8708">RobotServer不响应</string>
+    <string name="error_code_title_8709">vMap模块不响应</string>
+    <string name="error_code_title_8710">hMap模块不响应</string>
+    <string name="error_code_title_8711">运动主控不响应</string>
+    <string name="error_code_title_8712">感知主控不响应</string>
+    <string name="error_code_title_8713">视觉主控不响应</string>
+    <string name="error_code_title_8714">网关不响应</string>
+    <string name="error_code_title_8715">充电桩不响应</string>
+
+    <!-- 数据采集域 -->
+    <string name="error_code_title_F801">图像流异常</string>
+    <string name="error_code_title_F802">激光里程计异常</string>
+    <string name="error_code_title_F803">存储容量过低</string>
+    <string name="error_code_title_F804">广和通异常</string>
+
+    <!-- ========== 缺失的异常描述补充 ========== -->
+
+    <!-- 关节监控域：缺失的描述 -->
+    <string name="error_code_content_8004">电机温度已恢复正常。</string>
+    <string name="error_code_content_8005">关节速度持续过高，请检查机器人运动状态。</string>
+    <string name="error_code_content_8006">关节驱动器触发保护，请重启机器人。</string>
+    <string name="error_code_content_8010">关节驱动器已失能，请重启机器人。</string>
+    <string name="error_code_content_8011">与关节驱动器通讯断开，请检查驱动器连接。</string>
+    <string name="error_code_content_8013">与关节驱动器通讯不稳定，请检查驱动器连接。</string>
+    <string name="error_code_content_8014">编码器校验出错，请重启机器人。</string>
+    <string name="error_code_content_8015">编码器多圈数据丢失，请重启机器人。</string>
+    <string name="error_code_content_8018">开机时检测到硬急停信号，请释放急停按钮后重启。</string>
+    <string name="error_code_content_8019">运动中检测到硬急停信号，请释放急停按钮。</string>
+    <string name="error_code_content_8023">关节速度超限，请降低运动速度。</string>
+    <string name="error_code_content_8026">髋关节位置超限，请调整机器人姿态。</string>
+    <string name="error_code_content_8028">驱动器状态异常，请重启机器人。</string>
+    <string name="error_code_content_8031">IMU数据为nan，请重启机器人。</string>
+
+    <!-- 电池监控域：缺失的描述 -->
+    <string name="error_code_content_8101">电池电量突变为0，请检查电池连接。</string>
+    <string name="error_code_content_8104">电量已恢复正常。</string>
+    <string name="error_code_content_8105">电池输出电流为0A，请检查电池状态。</string>
+    <string name="error_code_content_8109">电池剩余容量不足，请及时充电。</string>
+    <string name="error_code_content_8110">5V控制异常，请检查电池控制电路。</string>
+    <string name="error_code_content_8111">手动充电时禁止站立，请先断开充电器。</string>
+    <string name="error_code_content_8113">BMS数据持续校验不通过，请检查电池连接。</string>
+    <string name="error_code_content_8114">BMS数据获取超时，请检查电池连接。</string>
+
+    <!-- 主板监控域：缺失的描述 -->
+    <string name="error_code_content_8203">CPU主频过低，可能影响系统性能。</string>
+    <string name="error_code_content_8204">内存占用率过高，请等待恢复。</string>
+    <string name="error_code_content_8205">内存温度过高，请等待降温。</string>
+    <string name="error_code_content_8206">硬盘占用率过高，请清理存储空间。</string>
+    <string name="error_code_content_8207">硬盘温度过高，请等待降温。</string>
+    <string name="error_code_content_8208">网络上传负载过高，可能影响数据传输。</string>
+    <string name="error_code_content_8209">网络下载负载过高，可能影响数据传输。</string>
+    <string name="error_code_content_8210">系统时间发生跳变，请检查时间同步。</string>
+
+    <!-- 手动操控域：描述 -->
+    <string name="error_code_content_8301">接收到软件急停指令，机器人已停止运动。</string>
+    <string name="error_code_content_8302">步态切换失败，请重试。</string>
+    <string name="error_code_content_8303">机器人摔倒，请手动恢复正常姿态。</string>
+    <string name="error_code_content_8304">动作执行失败，请重试。</string>
+    <string name="error_code_content_8305">机器人长时间原地踏步，请发送运动指令。</string>
+    <string name="error_code_content_8306">机器人长时间站立未运动。</string>
+    <string name="error_code_content_8307">地形图数据超时，请检查雷达状态。</string>
+    <string name="error_code_content_8308">地形图数据持续异常，请检查雷达状态。</string>
+    <string name="error_code_content_8309">操控终端心跳超时，请检查手柄连接。</string>
+    <string name="error_code_content_8310">运动中检测到软急停按钮信号。</string>
+
+    <!-- 外设监控域：描述 -->
+    <string name="error_code_content_8401">雷达数据采集超时，请检查雷达连接。</string>
+    <string name="error_code_content_8402">雷达数据源丢失，请检查雷达连接。</string>
+    <string name="error_code_content_8403">RTK定位精度不足，请检查RTK信号。</string>
+    <string name="error_code_content_8404">相机运行异常，请检查相机连接。</string>
+    <string name="error_code_content_8405">视频推流异常，请检查网络连接。</string>
+    <string name="error_code_content_8406">节能开关异常，请检查开关状态。</string>
+    <string name="error_code_content_8407">软急停按钮异常，请检查按钮状态。</string>
+
+    <!-- 自主充电域：缺失的描述 -->
+    <string name="error_code_content_8504">充电定位信息跳变，请检查反光柱。</string>
+    <string name="error_code_content_8505">充电桩断电，请检查充电桩供电。</string>
+    <string name="error_code_content_8507">进桩时遇到障碍物，请清除障碍物后重试。</string>
+    <string name="error_code_content_8508">退桩时遇到障碍物，请手动操控机器人退出。</string>
+
+    <!-- 自主操控域：描述 -->
+    <string name="error_code_content_A301">运动状态跌倒或软急停，请恢复机器人状态。</string>
+    <string name="error_code_content_A302">电量过低，请尽快充电。</string>
+    <string name="error_code_content_A303">电机温度过高，请等待降温。</string>
+    <string name="error_code_content_A304">正在使用充电器充电，无法执行运动指令。</string>
+    <string name="error_code_content_A311">导航进程未启动，请重试。</string>
+    <string name="error_code_content_A312">导航模块状态异常，请重启导航程序。</string>
+    <string name="error_code_content_A313">环境定位失败，请检查周围环境。</string>
+    <string name="error_code_content_A314">地形图模块异常，请重启相关程序。</string>
+    <string name="error_code_content_A321">趴下切起立失败，请手动恢复后重试。</string>
+    <string name="error_code_content_A322">踏步切停住失败，请重试。</string>
+    <string name="error_code_content_A323">站立切力控失败，请重试。</string>
+    <string name="error_code_content_A324">力控切踏步失败，请重试。</string>
+    <string name="error_code_content_A327">步态切换失败，请重试。</string>
+    <string name="error_code_content_A328">切换导航模式失败，请重试。</string>
+    <string name="error_code_content_A332">设置地形图参数失败，请重试。</string>
+    <string name="error_code_content_A33A">上位机连接断开，请检查网络连接。</string>
+    <string name="error_code_content_A341">正在执行导航任务，无法下达新任务。</string>
+    <string name="error_code_content_A342">调度退出自主充电失败，请手动处理。</string>
+    <string name="error_code_content_A343">自主充电退出失败，请手动操控机器人退出。</string>
+    <string name="error_code_content_A344">调度进入自主充电失败，请重试。</string>
+    <string name="error_code_content_A345">自主充电执行失败，请重试。</string>
+    <string name="error_code_content_A346">退桩后重定位失败，请手动恢复定位。</string>
+    <string name="error_code_content_A347">开启激光里程计失败，请重试。</string>
+    <string name="error_code_content_A348">关闭激光里程计失败，请重试。</string>
+    <string name="error_code_content_A349">切换地图失败，请重试。</string>
+    <string name="error_code_content_A34B">持续停障异常，请检查前方障碍物。</string>
+    <string name="error_code_content_A34C">导航规划失败，请检查目标点是否可达。</string>
+    <string name="error_code_content_A34D">导航速度持续未刷新，请检查导航程序。</string>
+    <string name="error_code_content_A399">重定位失败，请手动恢复定位。</string>
+    <string name="error_code_content_A3FF">进程手动重启，当前任务已停止。</string>
+    <string name="error_code_content_2302">导航任务被取消。</string>
+    <string name="error_code_content_8603">原地踏步超时，请发送运动指令。</string>
+    <string name="error_code_content_8604">路线规划失败，请检查目标点是否可达。</string>
+    <string name="error_code_content_8605">到达目标点超时，请重试。</string>
+    <string name="error_code_content_8607">初始定位失败，请检查周围环境。</string>
+    <string name="error_code_content_8608">重定位失败，请检查周围环境。</string>
+    <string name="error_code_content_8609">点云数据量不足，请检查雷达状态。</string>
+    <string name="error_code_content_8610">点云数据更新频率低，请检查雷达状态。</string>
+    <string name="error_code_content_8611">点云数据不更新，请检查雷达连接。</string>
+    <string name="error_code_content_8612">足部里程计数据不更新，请检查传感器。</string>
+    <string name="error_code_content_8613">足部里程计数据更新频率低，请检查传感器。</string>
+    <string name="error_code_content_8614">地图加载失败，请检查地图文件。</string>
+    <string name="error_code_content_8615">地图自更新失败，请重试。</string>
+
+    <!-- 综合监控域：描述 -->
+    <string name="error_code_content_8701">主控间系统时间差过大，请检查时间同步。</string>
+    <string name="error_code_content_8702">运动程序不响应，请重启机器人。</string>
+    <string name="error_code_content_8703">雷达驱动不响应，请重启相关程序。</string>
+    <string name="error_code_content_8704">IMU驱动不响应，请重启相关程序。</string>
+    <string name="error_code_content_8705">定位程序不响应，请重启相关程序。</string>
+    <string name="error_code_content_8706">导航程序不响应，请重启相关程序。</string>
+    <string name="error_code_content_8707">自主充电程序不响应，请重启相关程序。</string>
+    <string name="error_code_content_8708">RobotServer不响应，请重启相关程序。</string>
+    <string name="error_code_content_8709">vMap模块不响应，请重启相关程序。</string>
+    <string name="error_code_content_8710">hMap模块不响应，请重启相关程序。</string>
+    <string name="error_code_content_8711">运动主控不响应，请重启机器人。</string>
+    <string name="error_code_content_8712">感知主控不响应，请重启机器人。</string>
+    <string name="error_code_content_8713">视觉主控不响应，请重启机器人。</string>
+    <string name="error_code_content_8714">网关不响应，请检查网络连接。</string>
+    <string name="error_code_content_8715">充电桩不响应，请检查充电桩连接。</string>
+
+    <!-- 数据采集域：描述 -->
+    <string name="error_code_content_F801">图像流异常，请检查相机连接。</string>
+    <string name="error_code_content_F802">激光里程计异常，请检查雷达状态。</string>
+    <string name="error_code_content_F803">存储容量过低，请清理存储空间。</string>
+    <string name="error_code_content_F804">广和通模块异常，请检查模块状态。</string>
+
+</resources>

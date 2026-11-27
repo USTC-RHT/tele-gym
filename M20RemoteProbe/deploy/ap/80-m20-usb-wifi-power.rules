@@ -1,0 +1,2 @@
+# Dedicated Realtek RTL8851BU AP: retain power through idle periods.
+ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="0bda", ATTR{idProduct}=="b851", TEST=="power/control", ATTR{power/control}="on"

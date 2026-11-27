@@ -1,0 +1,18 @@
+[Unit]
+Description=M20 and RML63 control via G20 on M20-AP
+Requires=m20-hotspot.service
+After=m20-hotspot.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/lw/M20_TELEOP_SYSTEM/control
+Environment=M20_ARM_SPEED_PROFILE=device
+EnvironmentFile=-/home/lw/M20_TELEOP_SYSTEM/config/control.env
+ExecStartPre=/bin/bash /home/lw/M20_TELEOP_SYSTEM/control/start_ap_control.sh check
+ExecStart=/bin/bash /home/lw/M20_TELEOP_SYSTEM/control/start_dual.sh live 192.168.11.1 192.168.11.2 --arm-model-reviewed --allow-posture --allow-continuous-teleop
+Restart=no
+TimeoutStartSec=180
+TimeoutStopSec=15
+
+[Install]
+WantedBy=default.target

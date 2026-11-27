@@ -1,0 +1,31 @@
+# SI units unless explicitly named *_mm or *_deg. Adapter thickness is approximate.
+measurement:
+  # Previous assembly measured 150 mm from flange to closed fingertips.
+  adapter_thickness_mm: 10.0
+  original_fingers: true
+  concentric_mount: true
+  joint4_when_gripper_is_aligned_deg: 0.0
+  joint6_when_gripper_is_aligned_deg: 0.0
+derived:
+  official_closed_model_length_mm: 143.091
+  effective_mount_offset_mm: 10.0
+  mounting_yaw_deg: -90.0
+  yaw_source: horizontal_jaw_opening_at_joint4_and_joint6_zero
+launch_defaults:
+  plate_xyz:
+  - 0.0
+  - 0.0
+  - 0.0
+  plate_rpy:
+  - 0.0
+  - 0.0
+  - 0.0
+  mount_xyz:
+  - 0.0
+  - 0.0
+  - 0.010
+  mount_rpy:
+  - 0.0
+  - 0.0
+  - -1.5707963267948966
+  gripper_angle: 0.0

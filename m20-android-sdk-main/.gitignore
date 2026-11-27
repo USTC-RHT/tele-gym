@@ -1,0 +1,79 @@
+# ========================
+# Android 官方推荐 .gitignore
+# 参考: https://github.com/github/gitignore/blob/main/Android.gitignore
+# ========================
+
+# ---- Gradle ----
+.gradle/
+**/build/
+
+# ---- Android Studio / IntelliJ IDEA ----
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# ---- 本地配置（含SDK路径，不入库）----
+local.properties
+
+# ---- 签名密钥文件（安全敏感，绝不入库）----
+*.jks
+*.keystore
+
+# ---- 编译产物 ----
+*.class
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# ---- NDK / CMake ----
+.externalNativeBuild/
+.cxx/
+*.so
+
+# ---- 系统文件 ----
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# ---- 日志与临时文件 ----
+*.log
+captures/
+*.hprof
+
+# ---- Lint ----
+lint/
+
+# ---- Kotlin 编译会话缓存 ----
+.kotlin/
+
+# ---- Android Navigation / Asset Wizard（IDE自动生成）----
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+
+# ---- 第三方厂商 SDK（不随本项目发布）----
+ControllerSDK/libs/rcsdk-*.aar
+
+# ---- 个人开发工具 ----
+node_modules/
+package.json
+package-lock.json
+/.serena/
+
+# ---- 技术文档（不入库）----
+ControllerSDK/ControllerSDK技术文档.md
+RobotConnectUDP/RobotConnectUDP技术文档.md
+RobotConnectTCP/RobotConnectTCP技术文档.md
+RobotProtocol/RobotProtocol技术文档.md
+RobotSDK/RobotSDK技术文档.md
+项目运行指南.md
+SDK集成指南.md
+第三方依赖说明.md
+SimpleDemo/手柄SDK(ControllerSDK)接入说明.md
+
+# This private restore backup includes the exact AAR required by M20RemoteProbe.
+!ControllerSDK/libs/rcsdk-v1.9.2.aar

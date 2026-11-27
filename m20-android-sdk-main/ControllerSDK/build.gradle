@@ -1,0 +1,97 @@
+/*
+ * Copyright 2026 Hangzhou Yunshenchu Technology Co., Ltd.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ */
+
+apply plugin: 'com.android.library'
+apply plugin: 'org.jetbrains.kotlin.android'
+
+// ============================================================
+// SDK 版本号（独立维护）
+// 修改后请同步更新下方版本修改记录表
+// ============================================================
+def sdkVersion = '1.0.0'
+
+android {
+    namespace 'com.robotcontroller'
+    compileSdkVersion 35
+
+    defaultConfig {
+        minSdkVersion 24
+        targetSdkVersion 29
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+}
+
+dependencies {
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
+
+    // libs/ 下的本地 AAR，通过 flatDir 仓库引用（AGP 8+ 不支持 files() 直接引用 .aar）
+    // 注意：rcsdk-*.aar 是云卓手柄厂家 SDK，未随本项目发布
+    // 请从 https://gitee.com/skydroid/rcsdk-demo 下载后放入 libs/ 目录
+    // 使用 compileOnly 避免构建 AAR 时的本地依赖错误
+    // 集成方需要在自己的项目中添加对应的 rcsdk AAR 依赖
+    compileOnly fileTree(dir: 'libs', include: ['rcsdk-*.aar'])
+
+    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.8.7'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.8.7'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1'
+}
+
+// ============================================================
+// ControllerSDK AAR 发布任务
+//
+// 将编译好的 AAR 复制到 build/outputs/sdk/ControllerSDK-${version}.aar，
+// 方便作为独立 SDK 发布或供 SimpleDemo 直接引用。
+//
+// 使用方式：
+//   ./gradlew :ControllerSDK:buildSdkAar    → 生成 ControllerSDK-${version}.aar
+// 产物路径：ControllerSDK/build/outputs/sdk/
+//
+// 注意：ControllerSDK AAR 引用了 libs/ 下的 rcsdk AAR，
+// 集成方需将这两个 AAR 文件一起放到目标项目的 libs/ 目录。
+// 其中 rcsdk-*.aar 需从 https://gitee.com/skydroid/rcsdk-demo 下载，版本号可以与 v1.9.1 不同
+// ============================================================
+tasks.register('buildSdkAar', Copy) {
+    group = 'SDK Build'
+    description = "将 ControllerSDK AAR 复制到 build/outputs/sdk/ControllerSDK-${sdkVersion}.aar"
+
+    dependsOn 'assembleRelease'
+
+    from("${buildDir}/outputs/aar") {
+        include 'ControllerSDK-release.aar'
+        rename 'ControllerSDK-release.aar', "ControllerSDK-${sdkVersion}.aar"
+    }
+    into "${buildDir}/outputs/sdk"
+}
+
+// ============================================================
+// 版本修改记录表
+// ============================================================
+// | 版本号   | 日期       | 修改内容                     | 修改人 |
+// |----------|------------|-------------------------------|--------|
+// | 1.0.0    | 2026-05-21 | 初始版本，手柄控制器SDK       |        |
+// | 1.0.0    | 2026-05-24 | 移除未使用的 android-serialport 依赖；更新发布注释 |        |
+// | 1.0.0    | 2026-05-29 | rcsdk 依赖改为 compileOnly，修复构建 AAR 时的本地依赖错误 |        |

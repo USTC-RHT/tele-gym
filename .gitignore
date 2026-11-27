@@ -1,0 +1,42 @@
+# Local machine state and secrets
+.env
+*.env
+!*.env.example
+*.token
+*.key
+*.pem
+*.jks
+*.keystore
+hostapd.conf
+*.nmconnection
+local.properties
+.m20-github-tools/
+# Runtime, data, and private full backups
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.gradle/
+.idea/
+.kotlin/
+build/
+devel/
+install/
+node_modules/
+validation/
+backups/
+/minipc/data/
+runtime/
+installers/
+*.log
+*.jsonl
+*.bag
+*.mp4
+*.apk
+*.tar.gz
+*.deb
+system-files.tar.gz
+# Keep reviewed vendor dependencies and source assets
+!gradle-wrapper.jar
+!*.aar

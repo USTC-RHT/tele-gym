@@ -1,0 +1,11 @@
+build/
+devel/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.pyo
+*.log
+frames.pdf
+frames.gv
+*.swp
+.catkin_workspace
