@@ -1,0 +1,9 @@
+# Development workstation, Python 3.12. CPU wheels are installed first by setup-export.sh.
+torch==2.10.0+cpu
+torchvision==0.25.0+cpu
+lerobot[dataset]==0.7.0
+numpy==2.2.6
+scipy==1.18.1
+pillow==13.0.0
+pyarrow==26.0.1
+av==15.1.0

@@ -1,0 +1,12 @@
+<launch>
+  <arg name="model_dir"/>
+  <param name="robot_description" textfile="$(arg model_dir)/robot.urdf"/>
+  <include file="$(find rml_63_moveit_config)/launch/move_group.launch">
+    <arg name="load_robot_description" value="false"/>
+    <arg name="allow_trajectory_execution" value="false"/>
+    <arg name="fake_execution" value="false"/>
+  </include>
+  <param name="robot_description_semantic" textfile="$(arg model_dir)/robot.srdf"/>
+  <param name="/move_group/moveit_controller_manager" value="moveit_simple_controller_manager/MoveItSimpleControllerManager"/>
+  <rosparam param="/move_group/controller_list">[]</rosparam>
+</launch>

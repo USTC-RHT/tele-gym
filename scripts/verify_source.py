@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 
 
@@ -26,7 +27,7 @@ def verify():
         relative=Path(item['path'])
         if relative.is_absolute() or '..' in relative.parts:raise ValueError('Invalid symlink path')
         p=root/relative
-        if not p.is_symlink() or str(p.readlink())!=item['target']:raise ValueError('Symlink differs: '+str(relative))
+        if not p.is_symlink() or os.readlink(p)!=item['target']:raise ValueError('Symlink differs: '+str(relative))
     print('Source snapshot verified:',len(manifest['files']),'files,',len(manifest['symlinks']),'symlinks')
 
 

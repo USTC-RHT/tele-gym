@@ -1,5 +1,5 @@
 {
-  "scope": "source_and_restore_templates",
+  "scope": "RF 1.14 Android project, development sources and partial hash-verified RF control snapshot. Legacy tree retained separately.",
   "redacted_text_files": [],
   "excluded": [
     "credentials and pairing tokens",
@@ -8,10 +8,10 @@
     "virtualenvs and binaries",
     "build caches and old deployment archives"
   ],
-  "source_backup_date": "2026-11-27",
+  "source_backup_date": "2026-12-18",
   "repository": "USTC-RHT/tele-gym",
   "repository_private_at_upload": true,
-  "original_workspaces_required": false,
+  "original_workspaces_required": true,
   "system_dependencies": [
     "Ubuntu 20.04",
     "Python 3.8",
@@ -20,5 +20,9 @@
   "vendor_binaries_retained": [
     "m20-android-sdk-main/ControllerSDK/libs/rcsdk-v1.9.2.aar",
     "Gradle wrapper jars"
-  ]
+  ],
+  "rf_inventory": "rf/inventory.json",
+  "legacy_source_backup_date": "2026-11-27",
+  "rf_restore_notes": "docs/RF-MIGRATION.md",
+  "rf_apk": "GitHub Release rf-1.14-20261218"
 }

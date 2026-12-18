@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "name": "factory-dog-rear-arm-unreviewed",
+  "dog_signs": [1, -1, -1],
+  "arm_signs": [1, 1, 1, 1, 1, 1]
+}

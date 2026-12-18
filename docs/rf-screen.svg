@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="430" viewBox="0 0 1080 430" role="img" aria-labelledby="title desc">
+  <title id="title">RF 1.14 主屏位置示意</title>
+  <desc id="desc">当前已连接，选中机械臂。顶部选对象和停止，左侧调整动作，右侧断开、采集和画面。底部核对遥控状态与两块电量。</desc>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#344c60"/><stop offset="1" stop-color="#192c3b"/></linearGradient>
+    <style>
+      text {font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;fill:#f8fafc;font-size:21px;text-anchor:middle;font-weight:500}
+      .small{font-size:17px;fill:#c7d7e4} .hint{font-size:18px;fill:#bde0fc} .ok{fill:#85edb4} .active{fill:#ffca67}
+    </style>
+  </defs>
+  <rect width="1080" height="430" rx="16" fill="url(#bg)"/>
+  <path d="M0 16Q0 0 16 0H1064Q1080 0 1080 16V69H0Z" fill="#0b1826"/>
+  <g transform="translate(16 11)">
+    <rect width="138" height="46" rx="23" fill="#293e51"/><text x="69" y="31">机器狗</text>
+    <rect x="148" width="138" height="46" rx="23" fill="#463c31" stroke="#ffca67" stroke-width="2"/><text x="217" y="31" class="active">机械臂</text>
+  </g>
+  <text x="523" y="27" class="small">狗头主画面</text><text x="523" y="54" class="ok">控制连接正常</text>
+  <text x="857" y="42" class="small">设置</text><path fill="#ce2639" d="M921 0H1064Q1080 0 1080 16V69H921Z"/><text x="1000" y="44" style="font-size:26px;font-weight:bold">停止</text>
+  <g transform="translate(19 89)" fill="#0d1d2e">
+    <rect width="168" height="43" rx="10"/><text x="84" y="29">姿态 · 关</text>
+    <rect y="53" width="168" height="43" rx="10"/><text x="84" y="82">打开夹爪</text>
+    <rect y="106" width="168" height="43" rx="10"/><text x="84" y="135">闭合夹爪</text>
+    <rect y="159" width="168" height="43" rx="10"/><text x="84" y="188">收纳</text>
+    <rect y="212" width="168" height="43" rx="10"/><text x="84" y="241">超限恢复</text>
+  </g>
+  <g transform="translate(738 86)">
+    <rect width="215" height="118" rx="8" fill="#1b3043" stroke="#9db5c8" stroke-width="2"/>
+    <text x="108" y="55">腕部小窗</text><text x="108" y="84" class="small">点一下交换画面</text><text x="196" y="24">×</text>
+  </g>
+  <g transform="translate(975 86)" fill="#0d1d2e">
+    <rect width="88" height="70" rx="12"/><text x="44" y="43">断开</text>
+    <rect y="86" width="88" height="70" rx="12" stroke="#ffca67" stroke-width="2"/><text x="44" y="129" class="active">采集</text>
+    <rect y="172" width="88" height="70" rx="12"/><text x="44" y="215">画面</text>
+  </g>
+  <g stroke="#8ab6d7" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M337 102H244m0 0 9 -8m-9 8 9 8M869 245h76m0 0 -9 -8m9 8 -9 8M529 321v35m0 0 -8 -9m8 9 8 -9"/>
+  </g>
+  <text x="452" y="108" class="hint">左侧按钮随模式切换</text>
+  <text x="505" y="213" style="font-size:29px;font-weight:bold">主画面</text>
+  <text x="505" y="249" class="small">RF 1.14 主屏示意 · 已选机械臂</text>
+  <text x="788" y="251" class="hint">在这里录制</text>
+  <text x="530" y="304" class="hint">两块电池都要看</text>
+  <rect x="16" y="364" width="297" height="50" rx="9" fill="#0d1d2e"/><text x="164" y="397" class="ok">机械臂 · 遥控已开启</text>
+  <rect x="377" y="364" width="308" height="50" rx="9" fill="#0d1d2e"/><text x="456" y="397">左电池 86%</text><text x="604" y="397">右电池 84%</text>
+  <text x="898" y="397" class="small">未连接时，“断开”显示为“连接”</text>
+</svg>

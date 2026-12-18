@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "product": "RML63III-6FB",
+  "captured_at": "2026-12-09T07:54:12.754202+00:00",
+  "joint_mdeg": [
+    -4369,
+    88740,
+    -177911,
+    30352,
+    -9975,
+    -31419
+  ],
+  "joint_deg": [
+    -4.369,
+    88.74,
+    -177.911,
+    30.352,
+    -9.975,
+    -31.419
+  ],
+  "pose": [
+    -240805,
+    6786,
+    227818,
+    3044,
+    -1434,
+    -3031
+  ],
+  "source": "user_adjusted_current_pose",
+  "command_speed_percent": 80,
+  "model_manifest_sha256": "d7e69f96f5a12063f0c68538e0a118cdd6ce29fff24492bb572f293f153e0591"
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "baseline": "joint_limit_guard_20261216",
+  "release": "arm_margin_05_20261216",
+  "margin_degrees": 0.5,
+  "files": {
+    "realman_cartesian.py": "cd147c26b9f5d359b9681f6717977cfe78367bfeba3ef9af529e8afdff058ff3",
+    "realman_command_gate.py": "5fec1a04e9dcb81d2708eeb6d9c79d795a14cace6ff5d4ec6ef7ed4065c6ea7e",
+    "realman_joint_limits.py": "0df884147f1054db7d23632983c10ecf86ac45bc1481d56de3f644842e67d093",
+    "realman_limit_recovery.py": "d7f1195d6a1a9caaff382c24c4adc4c38e74bd387cf6470dbea6065aa4ae5d0c",
+    "realman_motion_backend.py": "537815be3da83e658f01e9322d85d0f4f4909fa4e9c117e3452bc079589fb9a8",
+    "realman_recovery_backend.py": "2f457613389f0cd8b80f8493940ac078e8b18f511b9692f2df787bfa81d7d843",
+    "test_margin05_gate.py": "afd7ef874ca6ab8fe97d74891befd25d0a8838642aa691eaf6aff3c13ed47222",
+    "test_margin05_planner.py": "99cf18f162f660e36c0b32c55c69bc0b1aedbe609507d28b23f4711aec94268b",
+    "test_margin05_recovery.py": "e06e0f7ab5c7922617829d0c22d12aa109766a63b2c7a03437f8689caa0fc7bb"
+  },
+  "test_modules": [
+    "test_margin05_planner",
+    "test_margin05_gate",
+    "test_margin05_recovery"
+  ]
+}

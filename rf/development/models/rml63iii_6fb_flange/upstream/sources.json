@@ -1,0 +1,56 @@
+[
+  {
+    "file": "upstream/rml_63.urdf.xacro",
+    "url": "https://raw.githubusercontent.com/RealManRobot/ros2_rm_robot/humble/rm_description/urdf/rml_63.urdf.xacro",
+    "sha256": "226a968ed0ebbba22560b3c081d54cf18b887e57f776ff35fdefddd49ee0953e",
+    "bytes": 16909
+  },
+  {
+    "file": "meshes/base_link.STL",
+    "url": "https://raw.githubusercontent.com/RealManRobot/ros2_rm_robot/humble/rm_description/meshes/rm_63_III_arm/base_link.STL",
+    "sha256": "6df1b234db4fefdbbf95f6cbae6a42ffc349c7573a48dbe4e07d0c92f454a173",
+    "bytes": 519284
+  },
+  {
+    "file": "meshes/link1.STL",
+    "url": "https://raw.githubusercontent.com/RealManRobot/ros2_rm_robot/humble/rm_description/meshes/rm_63_III_arm/link1.STL",
+    "sha256": "48e2b4bc9b895b0e648c346c708ca02ce19aaf8cc9c1fabf1144433401199d00",
+    "bytes": 485784
+  },
+  {
+    "file": "meshes/link2.STL",
+    "url": "https://raw.githubusercontent.com/RealManRobot/ros2_rm_robot/humble/rm_description/meshes/rm_63_III_arm/link2.STL",
+    "sha256": "eb7bd779a1ca8de8551ee945a932d435a8c3407abc9d98adf22315f0c1389858",
+    "bytes": 183884
+  },
+  {
+    "file": "meshes/link3.STL",
+    "url": "https://raw.githubusercontent.com/RealManRobot/ros2_rm_robot/humble/rm_description/meshes/rm_63_III_arm/link3.STL",
+    "sha256": "43ee786b091f4c010bb363e2ea85a3354b9e7498a2312011aff426f55112b9d6",
+    "bytes": 288384
+  },
+  {
+    "file": "meshes/link4.STL",
+    "url": "https://raw.githubusercontent.com/RealManRobot/ros2_rm_robot/humble/rm_description/meshes/rm_63_III_arm/link4.STL",
+    "sha256": "91880dcaf63b12e7f27f1407fe17beb7e3306e9d0477bf2388e561da7d2d95eb",
+    "bytes": 198884
+  },
+  {
+    "file": "meshes/link5.STL",
+    "url": "https://raw.githubusercontent.com/RealManRobot/ros2_rm_robot/humble/rm_description/meshes/rm_63_III_arm/link5.STL",
+    "sha256": "dedd7ff3cafe10e7041ba8dcba406c07b1142edcccc7ba4a10a0b2ada66ea759",
+    "bytes": 235284
+  },
+  {
+    "file": "meshes/link6_6fb.STL",
+    "url": "https://raw.githubusercontent.com/RealManRobot/ros2_rm_robot/humble/rm_description/meshes/rm_63_III_arm/link6_6fb.STL",
+    "sha256": "dbb493de0f6abf26349654afafefa6a7411055049af763e71458ace29d4d9d2f",
+    "bytes": 606084
+  },
+  {
+    "file": "upstream/official.srdf",
+    "url": "https://raw.githubusercontent.com/RealManRobot/ros2_rm_robot/5f6c295d4f181c8428302e211e9cb53a4c3983bf/rm_moveit2_config/rm_63_config/config/rml_63_description.srdf",
+    "sha256": "d9ae68f84f0c2388377ea4d13c98ef061374e6b84da2a94f3b2d9ac784dd6917",
+    "bytes": 3173
+  }
+]

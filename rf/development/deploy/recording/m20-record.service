@@ -1,0 +1,23 @@
+[Unit]
+Description=M20 G20 demonstration recorder
+After=m20-hotspot.service
+Wants=m20-hotspot.service
+
+[Service]
+Type=simple
+# Let the parent drain camera IPC before it shuts workers down. Sending TERM to
+# every worker at once can leave multiprocessing.Queue blocked on a partial frame.
+KillMode=mixed
+WorkingDirectory=%h/M20_TELEOP_SYSTEM/control
+ExecStart=%h/M20_TELEOP_SYSTEM/bin/start-record.sh
+Restart=on-failure
+RestartSec=5
+Nice=5
+UMask=0077
+Environment=OPENBLAS_NUM_THREADS=1
+Environment=OMP_NUM_THREADS=1
+Environment=OPENCV_FOR_THREADS_NUM=1
+EnvironmentFile=-%h/M20_TELEOP_SYSTEM/config/control.env
+
+[Install]
+WantedBy=default.target

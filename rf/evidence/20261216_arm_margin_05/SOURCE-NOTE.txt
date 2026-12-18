@@ -1,0 +1,1 @@
+The RF tools development tree differs from the deployed baseline and was preserved unchanged. This directory contains the reviewed source deployed to minipc RF_MODE/runtime/arm_margin_05_20261216. Use source/control with the joint_limit_guard_20261216 runtime baseline; do not replace unrelated development edits blindly.

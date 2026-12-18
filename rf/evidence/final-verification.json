@@ -1,0 +1,15 @@
+{
+  "verified": true,
+  "rf_runtime": "/home/lw/M20_TELEOP_SYSTEM/RF_MODE/runtime/arm_margin_05_20261216",
+  "pid": "54199",
+  "other_services_unchanged": {
+    "m20-record.service": "2481",
+    "m20-odin-shared.service": "1360"
+  },
+  "source_hashes_verified": 9,
+  "stream_command": "movej_follow",
+  "margin_degrees": 0.5,
+  "stow_config_sha256": "a5e5088c9eb37a31fee21ab323ae2d92b8eefbda9585b5667f5f0e01e2a8d44f",
+  "ap_and_prior_runtime_unchanged": true,
+  "physical_test": "Pending operator acceptance; no motion sent by verification"
+}

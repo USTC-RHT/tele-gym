@@ -1,0 +1,10 @@
+<resources>
+    <style name="Base.Theme.M20RemoteProbe" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#F5CB48</item><item name="colorOnPrimary">#15120A</item>
+        <item name="colorSecondary">#80CBC4</item><item name="android:colorBackground">#0C1016</item>
+        <item name="colorSurface">#151B24</item><item name="colorOnSurface">#F6F7F9</item>
+        <item name="android:statusBarColor">#000000</item><item name="android:navigationBarColor">#000000</item>
+        <item name="android:windowLightStatusBar">false</item><item name="android:windowLightNavigationBar">false</item>
+    </style>
+    <style name="Theme.M20RemoteProbe" parent="Base.Theme.M20RemoteProbe" />
+</resources>

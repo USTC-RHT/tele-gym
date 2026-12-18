@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#080B0F">
+    <com.example.m20remoteprobe.CameraHomePanel android:id="@+id/cameraHome"
+        android:layout_width="match_parent" android:layout_height="match_parent" />
+    <LinearLayout android:id="@+id/diagnosticsOverlay" android:orientation="vertical"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="#F5090D12" android:visibility="gone" android:clickable="true" android:focusable="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="64dp"
+            android:gravity="center_vertical" android:paddingHorizontal="20dp" android:orientation="horizontal">
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:text="连接与诊断" android:textSize="22sp" android:textColor="#FFFFFF" android:textStyle="bold" />
+            <Button android:id="@+id/closeSettings" android:layout_width="140dp" android:layout_height="48dp"
+                android:text="返回画面" />
+        </LinearLayout>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/diagnosticScroll"
+    android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+    android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="M20 机器狗 / RML63 机械臂遥控" android:textSize="22sp" android:textStyle="bold" />
+        <Button android:id="@+id/showRecorder" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="数据采集" />
+        <Button android:id="@+id/addToHome" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="桌面图标设置说明" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:textSize="16sp"
+            android:text="双设备服务：摇杆回中，触摸主页上的“机器狗”或“机械臂”切换并开启遥控。机械臂默认左杆X/Y、右杆Z/偏航；按住L1改为姿态旋转，按放后先回中。控制对象以服务端显示为准；预览模式不发送对应设备的运动命令。" />
+        <EditText android:id="@+id/targetIp" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:inputType="phone"
+            android:singleLine="true" android:hint="接收电脑 IPv4 地址（不是遥控器地址）" />
+        <Button android:id="@+id/showNetworkInfo" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="连接网络信息" />
+        <EditText android:id="@+id/targetPort" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:inputType="number"
+            android:singleLine="true" android:hint="UDP 端口，默认 5005" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button android:id="@+id/startReading" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="开始读取" />
+            <Button android:id="@+id/stopReading" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="停止读取" />
+        </LinearLayout>
+        <TextView android:id="@+id/statusText" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="16sp" android:textIsSelectable="true" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button android:id="@+id/startUdp" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="开始 UDP 测试" />
+            <Button android:id="@+id/stopUdp" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="停止 UDP 测试" />
+        </LinearLayout>
+        <TextView android:id="@+id/udpText" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="16sp"
+            android:textIsSelectable="true" />
+        <Button android:id="@+id/connectPosture" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="连接实机姿态服务（TCP 5006）" />
+        <Button android:id="@+id/disconnectPosture" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="断开实机连接（不是急停）" />
+        <TextView android:id="@+id/actionText" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="16sp"
+            android:textIsSelectable="true" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+        <Button android:id="@+id/standPreview" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:text="起立（真实动作，需确认）" />
+        <Button android:id="@+id/lieDownPreview" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:text="趴下（真实动作，需确认）" />
+        </LinearLayout>
+        <Button android:id="@+id/wakeDog" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="唤醒机器狗（不起立、不行走）" />
+        <Button android:id="@+id/stickTrial" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="开启一次前后试验（40%上限 / 缓升 / 最多1秒）" />
+        <Button android:id="@+id/startTeleop" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="启用当前控制对象" android:visibility="gone" />
+        <LinearLayout android:id="@+id/gripperPanel" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button android:id="@+id/openGripper" android:layout_width="0dp" android:layout_weight="1"
+                    android:layout_height="wrap_content" android:text="打开夹爪" android:enabled="false" />
+                <Button android:id="@+id/closeGripper" android:layout_width="0dp" android:layout_weight="1"
+                    android:layout_height="wrap_content" android:text="闭合夹爪（单次力控）" android:enabled="false" />
+            </LinearLayout>
+            <TextView android:id="@+id/gripperStatus" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textSize="16sp"
+                android:text="夹爪：等待服务反馈" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textSize="14sp"
+                android:text="摇杆回中后执行单次开合。STOP/断线不会自动松开，已发送的夹爪动作可能继续到位。" />
+        </LinearLayout>
+        <Button android:id="@+id/stopTeleop" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="关闭连续遥控并停止（不是硬件急停）" />
+        <Button android:id="@+id/confirmStopped" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="已改为主页触摸切换" android:visibility="gone" />
+        <Button android:id="@+id/stickSideTrial" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="开启一次侧移试验（仅左杆左右 / 最多1秒）" />
+        <Button android:id="@+id/stickTurnTrial" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="开启一次转向试验（仅右杆左右 / 最多1秒）" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="16sp"
+            android:text="双设备模式：通过主页触摸按钮选择机器狗或机械臂；切换完成后启用对应遥控。机器狗：左杆前后/左右平移，右杆左右转向。机械臂：左杆控制X/Y，右杆控制Z/偏航；回中后按住L1，左杆改为俯仰/滚转，松开L1后先回中。\n松杆停止输出但保持遥控开启；STOP、停止读取、退出App、断连或输入超时会结束遥控，不自动恢复。停止后触摸主页模式按钮重新启用。切到机器狗前，确认机械臂姿态适合行走和起趴。软件停止仍需物理减速时间，不能撤销正在执行的起趴；危险时使用硬件急停。" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:textSize="16sp"
+            android:text="名称按云深处默认映射解释，须逐项实测。CH 从 1 开始编号；归一化中心 1500、半量程 450，不加死区。" />
+        <TextView android:id="@+id/axesText" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="20sp" android:fontFamily="monospace"
+            android:text="四轴：等待有效数据" android:textIsSelectable="true" />
+        <TextView android:id="@+id/keysText" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="20sp"
+            android:layout_marginTop="8dp" android:text="按键：未知" android:textIsSelectable="true" />
+        <TextView android:id="@+id/rawText" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="16sp" android:fontFamily="monospace"
+            android:layout_marginTop="12dp" android:text="原始通道：等待数据" android:textIsSelectable="true" />
+    </LinearLayout>
+</ScrollView>
+    </LinearLayout>
+</FrameLayout>
