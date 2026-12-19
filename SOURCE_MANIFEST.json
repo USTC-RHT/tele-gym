@@ -1383,8 +1383,8 @@
     },
     {
       "path": "docs/rf-screen.svg",
-      "bytes": 3632,
-      "sha256": "744fdfb25a903d511903776f52c588cdac9457e2742d2764122df869bbd9a78e"
+      "bytes": 3655,
+      "sha256": "2f96f7e19a7c12b8d3e6236039cd282a5c242ebab862f1eeeecf8022828620a8"
     },
     {
       "path": "m20-android-sdk-main/.gitignore",
