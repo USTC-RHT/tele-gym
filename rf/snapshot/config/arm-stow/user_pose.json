@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "product": "RML63III-6FB",
+  "captured_at": "2026-12-09T07:54:12.754202+00:00",
+  "source": "limit_margin_adjusted_saved_pose",
+  "joint_mdeg": [
+    -4369,
+    88740,
+    -176960,
+    30352,
+    -9975,
+    -31419
+  ],
+  "joint_deg": [
+    -4.369,
+    88.74,
+    -176.96,
+    30.352,
+    -9.975,
+    -31.419
+  ],
+  "command_speed_percent": 80,
+  "model_manifest_sha256": "d7e69f96f5a12063f0c68538e0a118cdd6ce29fff24492bb572f293f153e0591",
+  "parent_pose_sha256": "911919bfe3e7eab84c2eafeea59f4ad75dbbd0f91743402291eac0f2312f2e29",
+  "parent_joint_mdeg": [
+    -4369,
+    88740,
+    -177911,
+    30352,
+    -9975,
+    -31419
+  ],
+  "parent_capture_pose": [
+    -240805,
+    6786,
+    227818,
+    3044,
+    -1434,
+    -3031
+  ],
+  "adjusted_joint": 2,
+  "adjusted_at": "2026-12-10T12:44:41.593000+00:00",
+  "adjustment_reason": "User approved J3 model-limit margin of at least one degree on 2026-12-10",
+  "target_flange_fk": [
+    [
+      -0.11859955370729804,
+      -0.013773500844204832,
+      -0.9928466329372952,
+      -0.23979003338612534
+    ],
+    [
+      -0.016145614397282904,
+      0.9997983421387938,
+      -0.011941281013926925,
+      0.00670456594731087
+    ],
+    [
+      0.9928108908529174,
+      0.014613888292101196,
+      -0.11879801880848857,
+      0.23668623109857617
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "target_flange_fk_source": "frozen model calculation, not a measured capture"
+}

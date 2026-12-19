@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "files": [
     {
       "path": ".gitattributes",
@@ -13,8 +13,8 @@
     },
     {
       "path": "BACKUP_SCOPE.json",
-      "bytes": 927,
-      "sha256": "2d21357c1a46504407665447a9243e003b2c38fdfd45f47cd354b5e3ca6ad3c5"
+      "bytes": 976,
+      "sha256": "fac113a3a87a29e5c5e12d158bfa0eea6eb9c99bc8709fe810f5927b222aaeb5"
     },
     {
       "path": "M20RemoteProbe-RF/app/build.gradle.kts",
@@ -1368,8 +1368,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 4369,
-      "sha256": "dce0c8b04ff48902ed8e8955c02488376dd2da497d50741d710e79ba56224c25"
+      "bytes": 5072,
+      "sha256": "5b6d4219dcca8acf311b6c53844658bc542fb318b2e3cea2bc2146cab0c666df"
     },
     {
       "path": "docs/RESTORE.md",
@@ -1378,8 +1378,8 @@
     },
     {
       "path": "docs/RF-MIGRATION.md",
-      "bytes": 6742,
-      "sha256": "7db5875c6007259f8c5068a335dc393153af2010637f9897f8b705df0e2ee04d"
+      "bytes": 7058,
+      "sha256": "30d8e7db64265e11cec16745d2936310cd4888c1d14d9ca13ea4fe4bd19ba74e"
     },
     {
       "path": "docs/rf-screen.svg",
@@ -4433,13 +4433,18 @@
     },
     {
       "path": "rf/inventory.json",
-      "bytes": 1348,
-      "sha256": "06f98f053f8dcc42875eb34b95f85b1913b6a003101ed4b1f365b31e223c0add"
+      "bytes": 952,
+      "sha256": "4540d04cf449e535884c7530f2df17d52a0b502f25ee1b05edd8328618a96d88"
     },
     {
       "path": "rf/snapshot/README.md",
-      "bytes": 292,
-      "sha256": "c12d93bddf65a9c3826fc131bbeb37af2164e7204bbebea2c390ddcf78c2f295"
+      "bytes": 720,
+      "sha256": "ddcd37f812a4462bd37356fedeb1b73697bb86da62e32c918b9f9340cd24bd40"
+    },
+    {
+      "path": "rf/snapshot/config/arm-stow/user_pose.json",
+      "bytes": 1454,
+      "sha256": "a5e5088c9eb37a31fee21ab323ae2d92b8eefbda9585b5667f5f0e01e2a8d44f"
     },
     {
       "path": "rf/snapshot/control/check_realman_cartesian.py",
@@ -4487,9 +4492,29 @@
       "sha256": "6c53e71810d94e35f3a4483265fc3ec0e21685cd440be1c4205df4d1bfb8788a"
     },
     {
+      "path": "rf/snapshot/control/m20_dual_control.py",
+      "bytes": 60731,
+      "sha256": "980d798ce5ce3dc3753d96582e8a155280f5038227c09c9371697fc564db9e7b"
+    },
+    {
+      "path": "rf/snapshot/control/m20_limit_recovery_control.py",
+      "bytes": 11403,
+      "sha256": "dd1c88dd5b603aec7e317f1ae4ca9260e7017726d6eb63dc76636974f167190d"
+    },
+    {
       "path": "rf/snapshot/control/m20_odin_usb_recovery.py",
       "bytes": 8158,
       "sha256": "88d9f359f06ea1583824cfa3ea80321fd399be307681ddb2f11b6fc18bb5457e"
+    },
+    {
+      "path": "rf/snapshot/control/m20_posture_service.py",
+      "bytes": 69606,
+      "sha256": "e772333526ff68c04fed31b8d2f5e53bcff669ace3ceac39649e82d5addd90ac"
+    },
+    {
+      "path": "rf/snapshot/control/m20_posture_test.py",
+      "bytes": 16625,
+      "sha256": "89872ba43948f3038d12257c472d8fc08706b93310e1fe385003e2e28f3d2f26"
     },
     {
       "path": "rf/snapshot/control/m20_preview_policy.py",
@@ -4500,6 +4525,11 @@
       "path": "rf/snapshot/control/m20_record_camera.py",
       "bytes": 16133,
       "sha256": "34222746bb371f64602d9e469c0095a7ca5e0a961049f13a1a2393e94c78500a"
+    },
+    {
+      "path": "rf/snapshot/control/m20_record_events.py",
+      "bytes": 5737,
+      "sha256": "637559bf17cfd554bfb06d0cd8590c1e59ea73e4e44357f46f0637cb3e238091"
     },
     {
       "path": "rf/snapshot/control/m20_record_odin.py",
@@ -4597,6 +4627,11 @@
       "sha256": "2f457613389f0cd8b80f8493940ac078e8b18f511b9692f2df787bfa81d7d843"
     },
     {
+      "path": "rf/snapshot/control/realman_shadow_backend.py",
+      "bytes": 4995,
+      "sha256": "01594d8a6010c3d811454a75573c16cd8f9fb1425a4e904dd9ca811c87d33ac6"
+    },
+    {
       "path": "rf/snapshot/control/realman_speed.py",
       "bytes": 5252,
       "sha256": "2b6ffa55425dbd34934d8090f7035dcdd8e3a32dae1235746fff977dc61861db"
@@ -4682,6 +4717,31 @@
       "sha256": "3e66640ea3b36d0cb5250aa73216ceb508a11a59d38398b129d3706e465cedd4"
     },
     {
+      "path": "rf/snapshot/control/test_limit_recovery_backend.py",
+      "bytes": 22198,
+      "sha256": "3efe63e8125f03f3a99f90f72341645e2f2052d4ab671aa469d130c55ba55fe6"
+    },
+    {
+      "path": "rf/snapshot/control/test_limit_recovery_recording.py",
+      "bytes": 4504,
+      "sha256": "de8fe4db250e34a4ec5187a900c14a392017b2d08002937b39a2ee913684d38a"
+    },
+    {
+      "path": "rf/snapshot/control/test_limit_recovery_touch.py",
+      "bytes": 8163,
+      "sha256": "69ddaae605f6c44dd0668664df7424d30b9b2fcb7ecc0c345cdb378fd1a29164"
+    },
+    {
+      "path": "rf/snapshot/control/test_limit_send_guard.py",
+      "bytes": 6754,
+      "sha256": "e922810ab602308112febd3838818a19c989859a0721a541e2bea76b52296511"
+    },
+    {
+      "path": "rf/snapshot/control/test_limit_slowdown_rollback.py",
+      "bytes": 7908,
+      "sha256": "4eededf78f807ab4aadec4b68b5d51bd91eb47335f6872f3246bdc87019e9e46"
+    },
+    {
       "path": "rf/snapshot/control/test_m20_continuous_teleop.py",
       "bytes": 29543,
       "sha256": "e7849ca2314538b6ec96419e7ad46b9e5285336d749cc1eb30fcf07725fbe661"
@@ -4700,6 +4760,16 @@
       "path": "rf/snapshot/control/test_m20_dual_control.py",
       "bytes": 19474,
       "sha256": "6f9b4c619683ba918979b0548579bb32993375a27db749b9197a713f0665469c"
+    },
+    {
+      "path": "rf/snapshot/control/test_m20_posture_service.py",
+      "bytes": 19252,
+      "sha256": "fc8080269554f3759495051600c51f5553db534aac73c37960ab4a4566cb020e"
+    },
+    {
+      "path": "rf/snapshot/control/test_m20_posture_test.py",
+      "bytes": 10002,
+      "sha256": "881801bfdd1ca5b4adfeb30cc12d7161d9487e42125a688e39ce742398824afb"
     },
     {
       "path": "rf/snapshot/control/test_m20_stick_trial.py",
@@ -4727,6 +4797,16 @@
       "sha256": "e06e0f7ab5c7922617829d0c22d12aa109766a63b2c7a03437f8689caa0fc7bb"
     },
     {
+      "path": "rf/snapshot/control/test_multi_joint_limit_recovery.py",
+      "bytes": 15498,
+      "sha256": "3ca3919d71358292bd46435c57e1a87611cfa26b5d082b47cb7a59f5db245863"
+    },
+    {
+      "path": "rf/snapshot/control/test_multi_joint_recovery_backend.py",
+      "bytes": 5149,
+      "sha256": "f55079a92d36254f921fee3a00459f04734694fd91565fc2065be82a00a52050"
+    },
+    {
       "path": "rf/snapshot/control/test_realman_command_gate.py",
       "bytes": 12495,
       "sha256": "ce300a15b2f5934cf6a3411182f16204f99a855fb5277ac4c22043e935cb3fff"
@@ -4735,6 +4815,11 @@
       "path": "rf/snapshot/control/test_realman_feedback_backend.py",
       "bytes": 2668,
       "sha256": "154dca3d2c3cd39719fc620c78393dcd737b3090cb88462640ec412757338c37"
+    },
+    {
+      "path": "rf/snapshot/control/test_realman_limit_recovery.py",
+      "bytes": 12502,
+      "sha256": "18192bd7a01f3061a607d985b6b9519e24319325fcfedcbdcd01dd8dbaf3ed7e"
     },
     {
       "path": "rf/snapshot/control/test_realman_motion_backend.py",
@@ -4765,6 +4850,11 @@
       "path": "rf/snapshot/control/test_realman_teleop.py",
       "bytes": 2867,
       "sha256": "c406af8b9874feba6a6e47c98638cae3c9d11196f1799613c3aa2638f965dc42"
+    },
+    {
+      "path": "rf/snapshot/control/test_stow_limit_margin_pose.py",
+      "bytes": 6037,
+      "sha256": "c1d8301ab75ab1ff135e3c1ebc21fd1b5487ea396e3f098c728619388ec73570"
     },
     {
       "path": "rf/snapshot/control/test_teleop_offline.py",
@@ -4828,8 +4918,8 @@
     },
     {
       "path": "scripts/verify_rf.py",
-      "bytes": 4970,
-      "sha256": "8787cfb06a7852e56996fbdc7133ee0603db35aae02da873287be76e194b23d8"
+      "bytes": 5647,
+      "sha256": "5ce990ab02ded2e6862470ece27df5cb7c3220aa5a3538e3dd891700e3aa30e3"
     },
     {
       "path": "scripts/verify_source.py",

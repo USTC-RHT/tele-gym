@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RF = ROOT / 'rf'
 EVIDENCE = RF / 'evidence'
 SNAPSHOT = RF / 'snapshot'
+STOW = 'config/arm-stow/user_pose.json'
 
 
 def read(path):
@@ -49,6 +50,14 @@ def verify(apk=None):
         raise ValueError('RF snapshot contents differ from inventory')
     for name in sorted(set(files) - set(missing)):
         check_file(control / name, files[name])
+    stow = SNAPSHOT / STOW
+    if inventory['missingStowConfig']:
+        if stow.exists() or stow.is_symlink():
+            raise ValueError('RF stow configuration differs from inventory')
+    else:
+        if inventory['stowConfig'] != STOW or inventory['stowConfigSha256'] != stow_hash:
+            raise ValueError('RF stow inventory differs from deployment records')
+        check_file(stow, stow_hash)
     sdk = ROOT / 'm20-android-sdk-main/ControllerSDK/libs/rcsdk-v1.9.2.aar'
     check_file(sdk, inventory['aarSha256'])
     if apk is not None:
@@ -56,9 +65,13 @@ def verify(apk=None):
         print('APK SHA-256 verified:', inventory['versionName'])
     print('RF archive verified: %d/%d Python files. Not a full installation.' %
           (len(files) - len(missing), len(files)))
-    print('Missing programs:', ', '.join(n for n in missing if not n.startswith('test_')))
-    print('Missing tests:', sum(n.startswith('test_') for n in missing))
-    print('Required stow SHA-256:', stow_hash)
+    if missing:
+        print('Missing programs:', ', '.join(n for n in missing if not n.startswith('test_')))
+        print('Missing tests:', sum(n.startswith('test_') for n in missing))
+    if inventory['missingStowConfig']:
+        print('Missing stow configuration. Required SHA-256:', stow_hash)
+    else:
+        print('Stow configuration SHA-256 verified:', stow_hash)
     return files, stow_hash, missing
 
 
@@ -77,7 +90,7 @@ def assemble(control, stow, output, files, stow_hash, missing):
         check_file(source, digest)
         payloads['control/' + name] = (source, digest)
     check_file(stow, stow_hash)
-    payloads['config/arm-stow/user_pose.json'] = (stow, stow_hash)
+    payloads[STOW] = (stow, stow_hash)
     output.mkdir(mode=0o700, parents=True, exist_ok=False)
     for name, (source, digest) in payloads.items():
         target = output / name
@@ -99,15 +112,15 @@ def main():
     parser.add_argument('--apk', type=Path, help='Check a downloaded RF release APK')
     parser.add_argument('--control', type=Path, help='Source directory for the missing RF .py files')
     parser.add_argument('--stow', type=Path, help='Original deployed stow configuration')
-    parser.add_argument('--output', type=Path, help='New directory for an offline copy')
+    parser.add_argument('--output', type=Path, help='Export the verified snapshot to a new offline directory')
     args = parser.parse_args()
-    supplement = (args.control, args.stow, args.output)
-    if any(supplement) and not all(supplement):
+    if (args.control or args.stow) and not (args.control and args.stow and args.output):
         parser.error('Supply --control, --stow and --output together')
     try:
         verified = verify(args.apk)
-        if all(supplement):
-            assemble(*supplement, *verified)
+        if args.output:
+            assemble(args.control or SNAPSHOT / 'control', args.stow or SNAPSHOT / STOW,
+                     args.output, *verified)
     except (OSError, ValueError, KeyError) as exc:
         parser.exit(1, str(exc) + '\n')
 

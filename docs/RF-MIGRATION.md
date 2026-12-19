@@ -1,15 +1,15 @@
 # RF 1.14 备份与迁移
 
-2026-12-18 核对。操作人员请看 [G20 使用手册](../README.md)。本页供负责装机和维护的同事使用。
+2026-12-19 在 G20 和 Mini PC 上核验。操作人员请看 [G20 使用手册](../README.md)。本页供装机和维护人员使用。
 
-**可以恢复 Android 工程和原始 APK。Mini PC 端只完成了部分备份。** 备份时 Mini PC 关机，未读取设备的当前运行目录。不得用开发目录覆盖现役服务。G20 未连接 ADB，版本依据是 RF 发布包、12 月 11 日更新清单和 [12 月 16 日部署记录](../rf/evidence/20261216_joint_limit_guard/README.txt)。
+**G20 实装包与 GitHub 发布的 APK 完全一致。** 已通过 ADB 核对包名、版本和安装包 SHA-256，开发机 RF 工程的 95 个入库文件也与仓库逐一匹配。Mini PC 的 RF 控制备份已补齐 6 个程序、11 个测试及收纳配置。换机仍需单独准备第 4 节列出的环境和设备资料。
 
 | 位置 | 说明 |
 | --- | --- |
-| [RF 发布附件](https://github.com/USTC-RHT/tele-gym/releases/tag/rf-1.14-20261218) | 原始安装包 `M20-RF-v114.apk`、SHA-256 校验文件和离线操作手册 |
+| [RF 发布附件](https://github.com/USTC-RHT/tele-gym/releases/tag/rf-1.14-20261218) | 原始安装包 `M20-RF-v114.apk` 及校验文件。附件 PDF 保留发布时的版本，最新操作说明见 [main 分支 README](https://github.com/USTC-RHT/tele-gym/blob/main/README.md) |
 | [M20RemoteProbe-RF](../M20RemoteProbe-RF) | 独立 Android 项目，使用同级目录中的厂商 SDK。包名 `com.example.m20remoteprobe`，版本 `1.14-rf-touch`，versionCode 15 |
-| [rf/snapshot/control](../rf/snapshot/control) | 逐文件比对实机清单，保留完全匹配的 74 个 Python 文件。目录不完整，不能直接启用 |
-| [rf/inventory.json](../rf/inventory.json) | APK、签名证书、SDK 摘要及缺失的 6 个程序和 11 个测试 |
+| [rf/snapshot](../rf/snapshot) | 91 个 Python 文件和实机收纳配置，已逐项比对运行目录与部署记录 |
+| [rf/inventory.json](../rf/inventory.json) | 版本、核验日期、APK、签名证书、SDK 和收纳配置摘要 |
 | [rf/development](../rf/development) | 开发机的控制、采集、离线处理、模型和配置参考。开发机收纳姿势标为 DEV-ONLY，禁止用于实机 |
 | [rf/evidence](../rf/evidence) | 部署前基线、两次变更说明和最终校验结果。原始记录中的相对路径指开发机历史目录 |
 
@@ -17,14 +17,14 @@
 
 ## 1　核验文件
 
-在 Linux 上检出发布标签 `rf-1.14-20261218`，保持文件原有换行。在仓库根目录执行以下命令。脚本仅使用 Python 标准库，不加载控制软件、不连接设备。
+请在 Linux 上检出 `main` 分支并保留原始换行。历史标签 `rf-1.14-20261218` 的源码只含 74 个控制目录文件，完整的 91 项及收纳配置随 12 月 19 日的提交补齐。在仓库根目录执行以下命令。脚本仅使用 Python 标准库，不加载控制软件，也不连接设备。
 
 ```bash
 python3 scripts/verify_source.py
 python3 scripts/verify_rf.py --apk "$HOME/Downloads/M20-RF-v114.apk"
 ```
 
-若只核验源码，第二条可不带 `--apk`。显示 `74/91` 表示本次归档与清单一致，仍缺文件。若下载单独的 APK 和 SHA256SUMS，可在二者所在目录执行 `sha256sum -c SHA256SUMS`。
+只核验仓库文件时可省略 `--apk` 和路径。确认输出中有 `91/91 Python files` 和 `Stow configuration SHA-256 verified`。传入 APK 时还应看到 `APK SHA-256 verified: 1.14-rf-touch`。
 
 ## 2　恢复 G20
 
@@ -42,23 +42,28 @@ cd M20RemoteProbe-RF
 
 输出为 `app/build/outputs/apk/debug/app-debug.apk`。附件来自原始发布归档。新构建的文件可能因签名与构建环境而有不同摘要。
 
-## 3　Mini PC 上线后补齐
+## 3　Mini PC 控制备份
 
-记录中的最后部署目录为 `/home/lw/M20_TELEOP_SYSTEM/RF_MODE/runtime/arm_margin_05_20261216`。先确认当前服务实际使用的路径。归档以 [基线哈希](../rf/evidence/baseline-hashes.json) 的 88 项为起点，再合入 [12 月 16 日最终更新](../rf/evidence/20261216_arm_margin_05/spec.json) 的 9 项，其中 6 项替换同名文件、3 项新增，得到 91 项。
+2026-12-19 核对了运行中的服务。下表路径均相对于原机的 `/home/lw/M20_TELEOP_SYSTEM/`。
 
-- 缺少的程序为 `m20_dual_control.py`、`m20_limit_recovery_control.py`、`m20_posture_service.py`、`m20_posture_test.py`、`m20_record_events.py` 和 `realman_shadow_backend.py`。开发版同名文件无法通过部署校验。
-- 还缺原机实际使用的收纳配置，需从 RF 服务的 `M20_ARM_STOW_CONFIG` 设置定位。只能采用与 [实机校验记录](../rf/evidence/final-verification.json) 中 `stow_config_sha256` 相符的文件。请勿按单个关节角度手工拼装配置。
+| 项目 | 实机路径与备份范围 |
+| --- | --- |
+| `m20-dual-live.service` 工作目录 | `RF_MODE/runtime/arm_margin_05_20261216/control/`，对应 [控制文件](../rf/snapshot/control) |
+| `M20_ARM_STOW_CONFIG` | `RF_MODE/runtime/arm_margin_05_20261216/config/arm-stow/user_pose.json`，对应 [实机收纳配置](../rf/snapshot/config/arm-stow/user_pose.json)。系统根目录下的同名配置摘要不同，不可混用 |
+| `M20_ARM_MODEL_PROFILE` | `control/models/rml63iii_6fb_flange`，换机需另行核对 |
+| `m20-record` | 在 `control/` 工作，入口为 `RF_MODE/runtime/odin_ros_shared_v197/recorder/rf_record_entry.py`，使用 `control/m20_record_service.py` |
+| `m20-odin-shared` | 工作目录为 `RF_MODE/runtime/odin_ros_shared_v197/`。相机和录制服务的完整环境需另行备份 |
 
-将仓库和原机只读副本放在同一台电脑上。将下列两个输入参数替换成存放所缺 Python 文件的目录和原机收纳配置的文件路径。若测试文件在历史部署目录，请先把清单中的相应文件汇到同一个临时目录。
+校验以 [基线哈希](../rf/evidence/baseline-hashes.json) 的 88 项为起点，合入 [12 月 16 日更新](../rf/evidence/20261216_arm_margin_05/spec.json) 的 9 项，其中 6 项替换同名文件、3 项新增。所得 91 项与实机和本次备份逐一匹配。收纳配置的 SHA-256 与[部署记录](../rf/evidence/final-verification.json) 中的 `stow_config_sha256` 一致。
+
+在仓库根目录运行下列命令，将已校验的 91 个 Python 文件、1 份收纳配置及 `SHA256SUMS` 导出到仓库外的新目录。
 
 ```bash
-python3 scripts/verify_rf.py \
-  --control /path/to/original/control \
-  --stow /path/to/original/user_pose.json \
-  --output "$HOME/rf-20261216-checked"
+python3 scripts/verify_rf.py --output "$HOME/rf-20261219-checked" &&
+  (cd "$HOME/rf-20261219-checked" && sha256sum -c SHA256SUMS)
 ```
 
-脚本拒绝错版、缺失或已存在的输出目录。全部通过后，仅复制清单内的 91 个 Python 文件和 1 个收纳配置，生成新的离线目录及 SHA256SUMS。不会改动服务、连接硬件或上传文件。若实机已有更新，请另存新版本并记录差异，不要按旧清单回滚设备。
+导出不会修改服务或设备配置。若文件不匹配或输出目录已存在，脚本将停止。若实机已有更新，请另存新版本并记录差异，不要按旧清单回滚设备。
 
 ## 4　换机前逐项核对
 

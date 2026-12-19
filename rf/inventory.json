@@ -11,25 +11,11 @@
   "aarSha256": "e5977ba3292246bcee026defdb8563a18adc9d5573fdfb20a6880ee469f0fde2",
   "snapshotSource": "RF_MODE/runtime/arm_margin_05_20261216",
   "expectedPythonFiles": 91,
-  "missingPythonFiles": [
-    "m20_dual_control.py",
-    "m20_limit_recovery_control.py",
-    "m20_posture_service.py",
-    "m20_posture_test.py",
-    "m20_record_events.py",
-    "realman_shadow_backend.py",
-    "test_limit_recovery_backend.py",
-    "test_limit_recovery_recording.py",
-    "test_limit_recovery_touch.py",
-    "test_limit_send_guard.py",
-    "test_limit_slowdown_rollback.py",
-    "test_m20_posture_service.py",
-    "test_m20_posture_test.py",
-    "test_multi_joint_limit_recovery.py",
-    "test_multi_joint_recovery_backend.py",
-    "test_realman_limit_recovery.py",
-    "test_stow_limit_margin_pose.py"
-  ],
-  "missingStowConfig": true,
-  "miniPcOnlineAtBackup": false
+  "missingPythonFiles": [],
+  "missingStowConfig": false,
+  "miniPcOnlineAtBackup": true,
+  "verifiedOn": "2026-12-19",
+  "installedApkVerified": true,
+  "stowConfig": "config/arm-stow/user_pose.json",
+  "stowConfigSha256": "a5e5088c9eb37a31fee21ab323ae2d92b8eefbda9585b5667f5f0e01e2a8d44f"
 }

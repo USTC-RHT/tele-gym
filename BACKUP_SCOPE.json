@@ -1,5 +1,5 @@
 {
-  "scope": "RF 1.14 Android project, development sources and partial hash-verified RF control snapshot. Legacy tree retained separately.",
+  "scope": "RF 1.14 Android project, development sources and verified Mini PC RF control snapshot (91 Python files and the deployed stow configuration). Legacy tree retained separately.",
   "redacted_text_files": [],
   "excluded": [
     "credentials and pairing tokens",
@@ -8,7 +8,7 @@
     "virtualenvs and binaries",
     "build caches and old deployment archives"
   ],
-  "source_backup_date": "2026-12-18",
+  "source_backup_date": "2026-12-19",
   "repository": "USTC-RHT/tele-gym",
   "repository_private_at_upload": true,
   "original_workspaces_required": true,
